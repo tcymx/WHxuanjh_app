@@ -59,7 +59,7 @@
 
 ### 方式一：安装安卓 APK（最快）
 
-1. 下载 [JiangchengXuanjianghui-v2.1.0-debug.apk](dist/JiangchengXuanjianghui-v2.1.0-debug.apk)（约 6.1 MB，Android 8.0+，已接入 10 所高校）。
+1. 下载 [JiangchengXuanjianghui-v1.0-debug.apk](dist/JiangchengXuanjianghui-v1.0-debug.apk)（约 6.1 MB，Android 8.0+，已接入 10 所高校）。
 2. 传到手机后用文件管理器打开，按系统提示允许"安装未知来源应用"。
 3. 从桌面 **江城宣讲汇** 图标启动，首次打开保持联网即可。
 

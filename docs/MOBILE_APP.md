@@ -4,7 +4,7 @@
 
 ### 已构建的安卓安装包
 
-- 文件：`dist/JiangchengXuanjianghui-v2.1.0-debug.apk`（约 6.1 MB，Android 8.0+，已接入 10 所高校）
+- 文件：`dist/JiangchengXuanjianghui-v1.0-debug.apk`（约 6.1 MB，Android 8.0+，已接入 10 所高校）
 - 包名：`com.jiangcheng.xuanjianghui`；应用名：**江城宣讲汇**
 - SHA-256：`B58D60F9574945E35CD8C06E4693AFBFE79A803A61C933FDA753F64958E7D781`
 - 这是 debug 签名安装包，可直接侧载用于真机测试和自用；上架应用商店需用 release keystore 另行打包。
@@ -25,7 +25,7 @@
 
 ### 安卓 APK（推荐）
 
-1. 把 `dist/JiangchengXuanjianghui-v2.1.0-debug.apk` 传到安卓手机（数据线、网盘或聊天工具均可）。
+1. 把 `dist/JiangchengXuanjianghui-v1.0-debug.apk` 传到安卓手机（数据线、网盘或聊天工具均可）。
 2. 用手机文件管理器点开 APK，按系统提示允许“安装未知来源应用”。
 3. 安装完成后从桌面点击“江城宣讲汇”图标，首次打开保持联网即可直接请求十校官网。
 4. 如需正式签名包，可用自己的 keystore 对 `mobile/android` 执行 Gradle `bundleRelease` / `assembleRelease`（本项目未内置任何发布证书）。
