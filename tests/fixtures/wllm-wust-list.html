@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Expires" content="0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Cache-control" content="no-cache">
+  <meta http-equiv="Cache" content="no-cache">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0">
+    <link rel="stylesheet" type="text/css" href="/assets/4c030005/artdialog/skins/blue.css" />
+<link rel="stylesheet" type="text/css" href="/static/electronic/j/layer/theme/default/layer.css" />
+<link rel="stylesheet" type="text/css" href="/assets/4c030005/selector/selector.css" />
+<link rel="stylesheet" type="text/css" href="/static/js/jqueryui/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="/static/common/c/common-1200.css?v=20261125171038" />
+<link rel="stylesheet" type="text/css" href="/static/electronic/c/css.css?v=20261029203150" />
+<link rel="stylesheet" type="text/css" href="/static/jysd-jylm/c/jysc-form.css?v=20261125171035" />
+<link rel="stylesheet" type="text/css" href="/static/common/c/job-apply-confirm.css?v=20261125171038" />
+<link rel="stylesheet" type="text/css" href="//at.alicdn.com/t/c/font_1976613_p4u77h2z71.css" />
+<link rel="stylesheet" type="text/css" href="/static/csuft-new/c/jui.css" />
+<link rel="stylesheet" type="text/css" href="/static/csuft-new/c/css.css" />
+<link rel="stylesheet" type="text/css" href="/static/color/tem4blue-v1.css" />
+<script type="text/javascript" src="/static/js/jquery.js"></script>
+<script type="text/javascript" src="/assets/4c030005/selector/selector.js"></script>
+<script type="text/javascript" src="/assets/4c030005/artdialog/jquery.artDialog.js?skin=blue"></script>
+<script type="text/javascript" src="/static/My97DatePicker/WdatePicker.js"></script>
+<script type="text/javascript" src="/static/js/jqueryui/jquery-ui.js"></script>
+<script type="text/javascript" src="/static/js/jqueryui/datepicker-zh.js"></script>
+<script type="text/javascript" src="/static/js/base64.min.js"></script>
+<script type="text/javascript" src="/static/js/j.core.js?v=20261029203148"></script>
+<script type="text/javascript" src="/static/js/jui.min.js"></script>
+<script type="text/javascript">
+/*<![CDATA[*/
+var JSPATH='/static/js/data/';
+/*]]>*/
+</script>
+<title>武汉科技大学本科生就业信息网</title>
+  <link href="/static/iconfont/iconfont.css" rel="stylesheet">
+                <link href="https://at.alicdn.com/t/c/font_4447803_m4rlns7kyt.css" rel="stylesheet">
+  <link href="/static/wechat-template/index.css" rel="stylesheet">
+    <script src="/static/csuft-new/j/html5.js" type="text/javascript"></script>
+  <script src="/static/csuft-new/j/jquery-ui-1.10.3.full.min.js" type="text/javascript"></script>
+  <script src="/static/jysd-jylm/j/scroll.js" type="text/javascript"></script>
+</head>
+
+<body>
+  <div class="wrapper wechat-template-v4">
+          <div class="css-toprow">
+        <div class="container">
+          <span class="welcome">欢迎访问武汉科技大学本科生就业信息网</span>
+          <ul class="link">
+                      </ul>
+        </div>
+      </div>
+      <div class="header">
+        <div class="container-index">
+          <div class="search-box">
+            <p class="addSearch"><img src="/static/jysd-jylm/i/temsearch1.png" alt=""></p>
+            <div class="item">
+              <ul>
+                <li class="submit"><input type="submit" id="submit" value=""></li>
+                <li class="text"> <input type="text" name="title" placeholder="全站搜索" value=""></li>
+                <li class="close">
+                  <img src="/static/jxnh-template/i/close.png" alt="">
+                </li>
+              </ul>
+            </div>
+            <script type="text/javascript">
+              $(".search-box .addSearch").click(function() {
+                $(this).siblings(".item").show()
+              })
+              $(".item .close").click(function() {
+                $('.item').hide()
+              })
+              $('#submit').click(function() {
+                var val = $('input[name="title"]').val();
+                if (val) {
+                  location.href = (window.scdomain != undefined ? '/' + window.scdomain : '') + '/search/list?keyword=' + val;
+                }
+              })
+            </script>
+          </div>
+          <!-- 主导航 -->
+                      <div class="css-navbar">
+              <div class="nav-menu" style="display: none;">
+                <i class="iconfont icon-caidan menu-icon"></i>
+              </div>
+              <div class="navbar-content">
+                <ul class="css-navlist">
+                                                                                                      <li class="css-noborder"><a href="/" target="_self">首页</a>
+                                                                                                                                                          <li><a href="https://wust.91wllm.cn/teachin" target="_self">专场宣讲</a>
+                                                  </li>
+                                                                                                                                                        <li><a href="https://wust.91wllm.cn/jobfair" target="_self">双选会</a>
+                                                  </li>
+                                                                                                                                                        <li><a href="https://wust.91wllm.cn/news/view/tag/zxjs" target="_self">中心介绍</a>
+                                                      <div class="css-dropdown">
+                              <ul>
+                                                                    <li><a href="/news/view/tag/zxjs" target="_self">中心介绍</a></li>
+                                                                    <li><a href="/news/view/tag/fwzn" target="_self">服务指南</a></li>
+                                                              </ul>
+                            </div>
+                                                  </li>
+                                                                                                                                                        <li><a href="https://wust.91wllm.cn/campus" target="_self">招聘公告</a>
+                                                  </li>
+                                                                                                                                                        <li><a href="https://wust.91wllm.cn/job/search/d_category/0" target="_self">岗位需求</a>
+                                                  </li>
+                                                                                                                                                        <li><a href="https://wust.91wllm.cn/link/page/id/19936" target="_self">学生导航</a>
+                                                      <div class="css-dropdown">
+                              <ul>
+                                                                    <li><a href="/default/affair/module/sinfo" target="_self">办事大厅</a></li>
+                                                                    <li><a href="/news/index/tag/cyxz" target="_self">就业服务</a></li>
+                                                                    <li><a href="/news/index/tag/cysj" target="_self">创业教育</a></li>
+                                                                    <li><a href="/news/index/tag/tzgg" target="_self">就业新闻</a></li>
+                                                                    <li><a href="/teachin" target="_self">就业信息</a></li>
+                                                                    <li><a href="/news/index/tag/fdhd" target="_self">职业指导</a></li>
+                                                              </ul>
+                            </div>
+                                                  </li>
+                                                                                                                                                        <li><a href="https://wust.91wllm.cn/link/page/id/19970" target="_self">单位导航</a>
+                                                      <div class="css-dropdown">
+                              <ul>
+                                                                    <li><a href="/news/view/tag/xxjs" target="_self"><b>了解学校</b></a></li>
+                                                                    <li><a href="/news/view/tag/zpxz" target="_self"><b>发布信息</b></a></li>
+                                                              </ul>
+                            </div>
+                                                  </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </ul>
+                <div class="css-navbar-mask"></div>
+              </div>
+            </div>
+                                <a href="/" class="logo"><img src="/attachment/university/64/90/4044cc6f7e95b18635382ac3e97dd678.png?v=20210329160950" alt="武汉科技大学本科生就业信息网"></a>
+            <!--          <a href="/" class="logo"> <img src="static/csuft-new/i/logo1.png"></a>-->
+                  </div>
+      </div>
+              <div class="main-content">
+            <script>
+        $(function() {
+          $(".css-navbar .css-navlist>li").hover(function() {
+            $(this).siblings().find(".css-dropdown").hide();
+            $(this).find(".css-dropdown").show();
+          }, function() {
+            var obj = $(this).find(".css-dropdown");
+            var focusi = false;
+            obj.hover(function() {
+              focusi = true;
+            }, function() {
+              $(this).hide();
+            });
+            setTimeout(function() {
+              if (!focusi) {
+                obj.hide();
+              }
+            }, 20);
+          });
+        });
+      </script><div class="container"><div class="breadcrumb"><ol>
+<li><a href="https://wust.91wllm.cn">首页</a></li><li><i class="icon icon-xiangyoujiantou"></i></li><li><a href="/teachin">宣讲会</a></li></ol></div></div><div class="sites-2019-container">        <!-- 2级导航-->
+        
+                <div id="nav">
+            <div class="container css-common-subnav">
+                <ul class="subNav">
+                                                                                                                                            <li class="curr"><a href="/teachin">专场宣讲</a></li>
+                                                                                                                                                                                                                                                <li><a href="/jobfair">双选会</a></li>
+                                                                                                                                                                                                                                                <li><a href="/campus">招聘公告</a></li>
+                                                                                                                                                                                                                                                <li >
+                                        <a href="/job/search/d_category%5B0%5D/0/d_category%5B1%5D/100">岗位需求</a></li>
+                                                                                                                                                                                                                                        <li><a href="/news/index/tag/zkxx">招考信息</a></li>
+                                                                                                                                                                                                                                                <li><a href="/news/index/tag/xmjy">基层就业</a></li>
+                                                                                                                                                                                                                                                                                                <li><a href="/news/index/tag/qyfc">企业风采</a></li>
+                                                                                                                                        </ul>
+            <!-- 快捷菜单 -->
+            <!-- 快捷菜单 -->
+<div class="quickMenu" id="quickMenu">
+    </div>
+<!-- 快捷菜单完 -->
+            <!-- 快捷菜单完 -->
+            </div>
+        </div>
+                                    
+    
+<style>
+    body .consult-side .qlink {
+        height: 39px !important;
+    }
+</style>
+<div class="container cl">
+        <div class="schBox">
+        <div class="query-container">
+            <form name="teachin" class="css-form" method="get" action="/teachin/index">
+                <div class="form-content query-table">
+                                                <div class="row percent60">
+                                                        <label for="">宣讲会名称</label>
+                            <div class="input-container iconelement before-icon">
+                                <input type="text" class="txt" placeholder="输入查询关键字" name="title" value="" class="keyWord" />
+                                <i class="icon icon-aui-icon-search"></i>
+                            </div>
+                            </div>
+                            <div class="row percent20">
+                                <label>宣讲会类型</label>
+                                <div class="selectDiv">
+                                    <select name="type" id="type">
+<option value="">请选择</option>
+<option value="online">线上宣讲会</option>
+<option value="offline">线下宣讲会</option>
+</select>                                </div>
+                            </div>
+                            <div class="row percent20">
+                                <label>开始时间</label>
+                                <div class="input-container">
+                                    <input type="text" id="teachin_starttime" name="starttime" value="" readonly="readonly" class="date txt">
+                                </div>
+                            </div>
+                            <div class="row percent20">
+                                <label>结束时间</label>
+                                <div class="input-container iconelement">
+                                    <input type="text" id="teachin_endtime" name="endtime" value="" readonly="readonly" class="date txt">
+                                </div>
+                            </div>
+
+                                                        <div class="row actions">
+                                <label>&nbsp;</label>
+                                <div class="btn-inline">
+                                    <button type="submit" class="btn btn-primary btn-md">搜索</button>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" value="T1Z6SGlFZzUzNkc3NDBNUjVVN0NxNXM5OGVIS3dGcWZV7pnZ-B8aGZCqZu2mtzVqQuJsHCUHCOiJjTApaT-wgg==" name="YII_CSRF_TOKEN" />            </form>
+        </div>
+    </div>
+    <div class="mn z view view2 " id="mn">
+        <div class="infoBox mt10">
+            <ul class="infoTit teachinList teachin-index-front-list">
+                <li class="span8">宣讲会名称</li>
+                                <li class="span5">举办地点</li>
+                <li>举办时间</li>
+            </ul>
+            <section id="content3499" style="padding: 50px;background-image: url(/static/axui-v1.0.2-20210211/images/loading.gif);background-position: center;background-repeat: no-repeat;"></section>        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(function() {
+        $("#teachin_starttime").datepicker({
+            changeYear: true,
+            changeMonth: true,
+            yearRange: "c-5:c",
+            onClose: function(selectedDate) {
+                $(this).blur();
+            },
+        });
+        $("#teachin_endtime").datepicker({
+            changeYear: true,
+            changeMonth: true,
+            yearRange: 'c-5:+2',
+            onClose: function(selectedDate) {
+                $(this).blur();
+            },
+        });
+    })
+</script>
+</div>            </div>
+        </div>
+        <div class="footer">
+        <div class="container-index">
+            <div class="clearfix">
+                <div class="info">
+                    <p style="TEXT-ALIGN: center; PADDING-BOTTOM: 0px; LINE-HEIGHT: 1em; BACKGROUND-COLOR: rgb(248,248,248); MARGIN: 5px 0px; PADDING-LEFT: 0px; PADDING-RIGHT: 0px; FONT-FAMILY: 宋体; COLOR: rgb(51,51,51); FONT-SIZE: 14px; PADDING-TOP: 0px"></p><p><span style="font-family: 宋体; line-height: 14px; font-size: 14px;">&nbsp;</span><span style="font-family: 宋体; font-size: 14px; text-align: center;">武汉科技大学本科生就业信息网 主办单位：武汉科技大学毕业生就业指导中心 地址：湖北省武汉市青山区和平大道947号 邮编：430081</span></p><p style="text-align: center; line-height: 1.5em; margin: 5px 0px; font-family: 宋体; font-size: 14px;"><span style="LINE-HEIGHT: 14px">电话：027-68862192&nbsp; &nbsp; &nbsp; 邮箱：zhaopin@wust.edu.cn&nbsp; &nbsp; &nbsp;</span></p><p style="LINE-HEIGHT: 1em; MARGIN: 5px 0px; FONT-FAMILY: 宋体; FONT-SIZE: 14px"><span style="LINE-HEIGHT: 1em"></span></p><p></p>                </div>
+            </div>
+            <div class="fc-inner">
+                <p><hr/><br/>
+<div style="text-align: center;">
+ 推荐使用浏览器极速模式、谷歌浏览器，分辨率1280＊768以上访问以获取最佳浏览效果  
+技术支持：<a target="_blank" style="color:white; text-decoration:none;" href="https://www.jysd.com">才立方就业</a></div><br/></p>
+                <p></p>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        $(function() {
+            //切换
+            $(".caption").each(function() {
+                var th = $(this);
+                $("li a", this).click(function(event) {
+                    $(this).parent('li').addClass("current").siblings('li').removeClass('current');
+                    $(this).parents(".caption").next('.content').find(">ul,>div").addClass('hide').eq($(this).parent('li').index()).removeClass('hide');
+                    event.preventDefault();
+                }).first().click();
+
+                $(".more", this).click(function(event) {
+                    $(this).attr("href", $(this).parent().prev().find('li.current a').attr("href"));
+                    $(this).attr("href", $(this).parent().find('li.current a').attr("href"));
+                });
+            });
+        });
+        $(function() {
+            //判断浏览器是否支持placeholder属性
+            supportPlaceholder = 'placeholder' in document.createElement('input'),
+                placeholder = function(input) {
+                    var text = input.attr('placeholder'),
+                        defaultValue = input.defaultValue;
+
+                    if (!defaultValue) {
+                        input.val(text).addClass("phcolor");
+                    }
+                    input.focus(function() {
+                        if (input.val() == text) {
+                            $(this).val("");
+                        }
+                    });
+
+                    input.blur(function() {
+                        if (input.val() == "") {
+                            $(this).val(text).addClass("phcolor");
+                        }
+                    });
+                    //输入的字符不为灰色
+                    input.keydown(function() {
+                        $(this).removeClass("phcolor");
+                    });
+                };
+            //当浏览器不支持placeholder属性时，调用placeholder函数
+            // if(!supportPlaceholder){
+            //     $('input').each(function(){
+            //         text = $(this).attr("placeholder");
+            //         if($(this).attr("type") == "text"){
+            //             placeholder($(this));
+            //         }
+            //     });
+            // }
+        });
+        var cssfooterHeight = $(".footer").height();
+        $(".main-content").css({
+            "padding-bottom": cssfooterHeight
+        });
+        $(".footer").css({
+            "margin-top": -(cssfooterHeight)
+        });
+        $(".nav-menu .menu-icon").click(function() {
+            $(".navbar-content").toggleClass("navlist-show")
+            $(".css-navbar-mask").fadeToggle()
+        })
+        $(".css-navbar-mask").click(function() {
+            $(".navbar-content").toggleClass("navlist-show")
+            $(this).fadeToggle()
+        })
+
+        checkWindowWidth()
+
+        function checkWindowWidth() {
+            var windowWidth = $(window).width();
+            if (windowWidth < 800) {
+                $(".css-navlist>li").each(function() {
+                    $(this).find("a:first").click(function(event) {
+                        event.preventDefault();
+                    })
+                })
+                $(".css-tab").each(function() {
+                    $(this).find("li a").click(function(event) {
+                        event.preventDefault();
+                    })
+                })
+            }
+        }
+    </script>
+    <script type="text/javascript" src="/assets/4c030005/artdialog/jquery.artDialog.js"></script>
+<script type="text/javascript" src="/assets/4c030005/artdialog/plugins/iframeTools.js"></script>
+<script type="text/javascript" src="/static/electronic/j/layer/layer.js"></script>
+<script type="text/javascript" src="/static/electronic/j/common.js?v=20261029203150"></script>
+<script type="text/javascript" src="/static/js/job-apply-confirm.js?v=20261120104508"></script>
+<script type="text/javascript">
+/*<![CDATA[*/
+
+			var _paq = window._paq = window._paq || [];
+			_paq.push(["setDocumentTitle", ""]);
+			_paq.push(["trackPageView"]);
+			(function() {
+				var u="/"; _paq.push(["setTrackerUrl", u+"tj.php?_k=3ceefa29974259"]); _paq.push(["setSiteId", "1499"]);
+				var d=document, g=d.createElement("script"), s=d.getElementsByTagName("script")[0];
+				g.type="text/javascript"; g.async=true; g.src="/static/js/tj.js"; s.parentNode.insertBefore(g,s);
+			})();
+		
+jQuery(function($) {
+
+                    $("#content3499").each(function() {
+                        $(this).replaceWith(Base64.decode(unzip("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").substr(39)).substr(104));
+                    });
+                
+});
+/*]]>*/
+</script>
+</body>
+
+    </html>

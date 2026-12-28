@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Cache-control" content="no-cache">
+    <meta http-equiv="Cache" content="no-cache">
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0,viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+            <link rel="stylesheet" type="text/css" href="/static/wechat-2019/lib/font-awesome-4.7.0/css/font-awesome.min.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/lib/bootstrap-5.3.8-dist/css/bootstrap.min.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/lib/bootstrap-5.3.8-dist/css/bootstrap3-compat.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/css/base.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/css/header.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/css/modal.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/lib/mescroll/mescroll.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/css/photoswipe.min.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/css/wechat-index.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/css/default-skin.min.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/common/c/job-apply-confirm.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="//at.alicdn.com/t/c/font_2382313_f7lta8o17g.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="//at.alicdn.com/t/c/font_4794884_w3xufhrfcih.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/lib/chosen/chosen.min.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/css/JobList.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/lib/mobiscroll/css/mobiscroll-2.13.2.full.min.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/lib/mobiscroll/css/NewVacationPlugin.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/lib/iscroll/css/style.css?v=20261210" />
+<link rel="stylesheet" type="text/css" href="/static/wechat-2019/css/style-revision.css?5.11?v=20261210" />
+<script type="text/javascript" src="/static/wechat-2019/lib/jQuery.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/js/common.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/lib/chosen/chosen.jquery.min.js?v=20261210"></script>
+<script type="text/javascript">
+/*<![CDATA[*/
+var APP = {"version":"20261210","isWechat":0};
+var zontList = null;
+var types = {"online":"\u7ebf\u4e0a\u5ba3\u8bb2\u4f1a","offline":"\u7ebf\u4e0b\u5ba3\u8bb2\u4f1a"};
+var pageCount = 75;
+/*]]>*/
+</script>
+<title>华中农业大学就业信息网-宣讲会 - 华中农业大学就业信息网</title>
+        </head>
+
+<body style="-webkit-overflow-scrolling: touch; overflow-scrolling: touch;">
+    <div class="containers">
+
+        <div class="header">
+    <div class="title text-center">
+                                    <a href="javascript:history.back(-1)"><i class="icon icon-test59"></i></a>
+                            <span>宣讲会列表</span>
+        <a href="/"><i class="jysdicon jysdicon-guanlizhongxin"></i></a>
+    </div>
+</div>
+        <div class="main clearfix">
+            <div class="searchbox">
+    <form class="search-form" mothod="post">
+        <div class="form-group search_key">
+            <input type="text" name="title" value="" placeholder="请输入关键字查询" class="form-control text-center">
+            <button type="submit" title="搜素"><i class="icon icon-test12" aria-hidden="true"></i></button>
+
+            <input type="hidden" name="type" value="">
+            <input type="hidden" name="starttime" value="">
+            <input type="hidden" name="endtime" value="">
+            <input type="hidden" name="zone" value="">
+        </div>
+    </form>
+    <div class="listSelect screening  col-xs-12 ">
+        <ul>
+                        <li class="col-6 Regional text-center">宣讲会类型                <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+            </li>
+            <li class="col-6  dete text-center fn-date-picker" data-name="starttime">开始时间                <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+            </li>
+            <li class="col-6  dete text-center fn-date-picker" data-name="endtime">结束时间                <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+            </li>
+        </ul>
+    </div>
+    <div class="selectdetail  col-xs-12">
+                <div class="grade-box">
+            <ul class="zone-list grade-list fn-load-list" data-lib-type='data' data-lib='types' data-name="type" data-search="1"></ul>
+        </div>
+    </div>
+    <div class="mask"></div>
+</div>
+
+<div id="mescroll" class="mescroll">
+    <div class="JobList scroller clearfix jobtop">
+                    <ul class="col-xs-12">
+                                    <li>
+                        <a href="/teachin/view/id/258678">
+                            <img src="/attachment/www/avatar/2022/0905/6315a886453fc6.34387769.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-success">空中</span>
+                                                                        <span class="text-titles">扬翔股份2027届校园招聘-研后补录专场</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>线上宣讲</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-29 18:00-19:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255674">
+                            <img src="/attachment/company/logo/d4/1d/202009071540163043.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">思考乐教育集团（深圳）2027届秋招宣讲会</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>四教A109</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-30 14:00-16:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255497">
+                            <img src="/attachment/company/logo/d4/1d/202006151531475838.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">北京北方华创微电子装备有限公司</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>四教A110</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-24 14:00-16:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255580">
+                            <img src="/attachment/www/avatar/2026/0708/6a4e01f01b8758.88331377.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-success">空中</span>
+                                                                        <span class="text-titles">晓禾科技2027届秋招研后专场空中宣讲会</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>线上宣讲</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-24 15:00-16:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255544">
+                            <img src="/attachment/www/avatar/2025/0818/68a28f436b4e14.65501524.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-success">空中</span>
+                                                                        <span class="text-titles">「专业不限」核桃编程-管培生空宣｜无责底薪 7k，综合 10-15k</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>线上宣讲</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-24 19:00-20:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255640">
+                            <img src="/attachment/www/avatar/2022/0829/630c6a3fbdba34.12862536.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-success">空中</span>
+                                                                        <span class="text-titles">武汉高途云集教育科技有限公司2027届校招研后专场空宣</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>线上宣讲</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-23 14:00-15:30                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255523">
+                            <img src="/attachment/www/avatar/2026/1027/6ae041e81efa02.92758758.jpg" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-success">空中</span>
+                                                                        <span class="text-titles">合肥新东方培训学校有限公司 2027届研后空中宣讲会</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>线上宣讲</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-23 14:30-16:30                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255564">
+                            <img src="/attachment/company/logo/d4/1d/201709120958283891.jpg" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-success">空中</span>
+                                                                        <span class="text-titles">【访校直播】来支教，在诗与远方里成长！</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>线上宣讲</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-23 16:30-18:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255199">
+                            <img src="/attachment/www/avatar/2024/0823/66c84f55d1cc05.80622031.jpg" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">与优秀同行|方田教育2027届校园招聘</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>四教C111</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-23 19:00-21:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255342">
+                            <img src="/attachment/www/avatar/2022/1026/6358df52ae48e4.76408612.jpg" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">广州市晓星火教育科技有限公司</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>四教A110</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-22 14:00-18:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255524">
+                            <img src="/attachment/www/avatar/2024/0221/65d59cabbe5555.34008019.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-success">空中</span>
+                                                                        <span class="text-titles">武汉市少年志教育咨询发展有限责任公司</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>线上宣讲</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-22 15:00-16:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255533">
+                            <img src="/attachment/www/avatar/2025/1214/693e6e35c544e4.02553046.jpg" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">拼多多（上海）网络科技有限公司产品岗宣讲会</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>新人文社科楼161报告厅</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-19 14:00-15:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255534">
+                            <img src="/attachment/www/avatar/2024/0903/66d66592e7de04.57295106.jpg" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">阿里云产品岗宣讲会</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>新人文社科楼161报告厅</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-19 15:00-16:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255535">
+                            <img src="/static/wechat-2019/image/logo3@2x.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">英美烟草集团宣讲会</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>新人文社科楼161报告厅</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-19 16:00-17:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255220">
+                            <img src="/attachment/www/avatar/2026/0915/6aa903ef76dde3.16225115.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-success">空中</span>
+                                                                        <span class="text-titles">Qkids久趣校招线上宣讲会 · 华中农业大学专场</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>线上宣讲</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-18 17:00-17:30                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255410">
+                            <img src="/attachment/www/avatar/2025/0227/67bfcdc31d7b28.04255960.jpg" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-success">空中</span>
+                                                                        <span class="text-titles">天津德嘉汽车零配件有限公司</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>线上宣讲</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-17 17:00-17:45                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255376">
+                            <img src="/static/wechat-2019/image/logo3@2x.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">向世界 挥一拳 三一集团2027届秋季校园招聘（泵路事业部）</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>四教C111</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-14 14:00-16:00                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255380">
+                            <img src="/static/wechat-2019/image/logo3@2x.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">湖北省乡村振兴投资集团有限公司宣讲会</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>新人文社科楼541、5楼公共休息区</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-12 14:30-15:30                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255382">
+                            <img src="/static/wechat-2019/image/logo3@2x.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">上海星瀚（武汉）律师事务所宣讲会</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>新人文社科楼541</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-12 14:30-16:30                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                                    <li>
+                        <a href="/teachin/view/id/255381">
+                            <img src="/static/wechat-2019/image/logo3@2x.png" alt="">
+                            <div class="JobList-center center-scl">
+                                <h5>
+                                    
+                                                                            <span class="State text-primary">线下</span>
+                                                                        <span class="text-titles">武汉农业集团宣讲会</span>
+                                </h5>
+                                <div class="info-txt">
+                                    <p><span class="icon-education fl">华中农业大学</span></p>
+                                    <p><span class="icon-map-marker fr"><i class="jysdicon jysdicon-address_icon"></i>新人文社科楼541、5楼公共休息区</span></p>
+                                </div>
+                                <p class="icon-time">
+                                                                            <i class="jysdicon jysdicon-time"></i>2026-12-12 14:30-16:30                                                                    </p>
+                            </div>
+                        </a>
+                    </li>
+                            </ul>
+            </div>
+</div>                                            <div class="ai">
+                    <i id="closeAI" class="jysdicon jysdicon-guanbi"></i>
+                    <a href="/default/aiqa" class="aiqa">
+                        <img src="/static/wechat-2019/image/robot.gif">
+                    </a>
+                </div>
+
+                                    </div>
+
+        
+<!-- <div class="mobile-footer" style="display: none;">
+    <text class="mobile-footer-text" style="display: none;">
+        <//?php echo $this->module->university['setting']['bottom_describe'] ?: ''; ?>    
+    </text>
+</div> -->
+    <div class="footer">
+        <a href="/" class="col-xs-4 homeIcon">
+            <i class="jysdicon jysdicon-shouye2"></i>
+            <span>首页</span>
+        </a>
+        <a href="/default/userCenter/role/student" class="col-xs-4 muenbtn">
+            <i class="jysdicon jysdicon-wode"></i>
+            <span>我的</span>
+        </a>
+    </div>
+<div style="display: none;">
+    <script type="text/javascript">var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");document.write(unescape("%3Cspan id='cnzz_stat_icon_1273545513'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s22.cnzz.com/z_stat.php%3Fid%3D1273545513%26online%3D1%26show%3Dline' type='text/javascript'%3E%3C/script%3E"));</script>
+
+
+</br>
+<hr/><br/>
+<div style="text-align: center;">
+ 推荐使用浏览器极速模式、谷歌浏览器，分辨率1280＊768以上访问以获取最佳浏览效果  
+技术支持：<a target="_blank" style="color:white; text-decoration:none;" href="https://www.jysd.com">才立方就业</a>
+</div><br/></div>        <!-- 提示框 -->
+        <div class="alertbox">
+            <div class="alertMain">
+                <img src="/static/wechat-2019/image/home/ok.png" alt="">
+                <span>投递成功</span>
+            </div>
+        </div>
+        <div class="back_to_top">
+            <img src="/static/wechat-2019/image/home/top.png" alt="">
+            <span>TOP</span>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $("#closeAI").on('click', function() {
+                $(this).hide();
+                $(".aiqa").hide();
+            })
+        })
+    </script>
+<script type="text/javascript" src="/static/wechat-2019/lib/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/lib/bootstrap-5.3.8-dist/js/bootstrap3-compat.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/lib/Topbtn.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/lib/mescroll/mescroll.min.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/css/photoswipe.min.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/css/photoswipe-ui-default.min.js?v=20261210"></script>
+<script type="text/javascript" src="/static/js/job-apply-confirm.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/lib/layer_mobile/layer.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/js/demo.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/lib/mobiscroll/js/mobiscroll-2.13.2.full.min.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/lib/iscroll/iscroll.js?v=20261210"></script>
+<script type="text/javascript" src="/static/wechat-2019/js/weixin.js?v=20261210"></script>
+<script type="text/javascript">
+/*<![CDATA[*/
+
+			var _paq = window._paq = window._paq || [];
+			_paq.push(["setDocumentTitle", ""]);
+			_paq.push(["trackPageView"]);
+			(function() {
+				var u="/"; _paq.push(["setTrackerUrl", u+"tj.php?_k=38cd8529974171"]); _paq.push(["setSiteId", "1493"]);
+				var d=document, g=d.createElement("script"), s=d.getElementsByTagName("script")[0];
+				g.type="text/javascript"; g.async=true; g.src="/static/js/tj.js"; s.parentNode.insertBefore(g,s);
+			})();
+		
+/*]]>*/
+</script>
+</body>
+
+</html>
