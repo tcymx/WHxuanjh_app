@@ -209,3 +209,4 @@ npm run verify:live     # 可选：服务端抓取引擎真实校验（需联网
 ## 许可与致谢
 
 仓库目前未包含 `LICENSE` 文件，尚未指定开源许可证；如需再分发或商用，请先与维护者确认。第三方组件：手机端解压使用 [`fflate`](public/vendor/fflate.LICENSE)（MIT），APP 基于 [Capacitor](https://capacitorjs.com/) 9（许可证见 `mobile/node_modules/@capacitor/*/LICENSE`）。感谢各高校就业信息网提供公开信息。
+个人联系方式：1625563552(qq)
