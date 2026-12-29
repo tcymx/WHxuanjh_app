@@ -56,7 +56,7 @@ try {
   const upcoming = snapshot.events.filter((event) => event.status !== 'ended').slice(0, 8);
   console.log('\n接下来可参加的场次（最多 8 条）：');
   for (const event of upcoming) console.log(`  · ${event.schoolShort} | ${event.company} | ${event.startAt} | ${event.place}`);
-  if (snapshot.sources.length !== 10 || !snapshot.events.length) {
+  if (snapshot.sources.length !== SOURCE_DEFS.length || !snapshot.events.length) {
     console.error('来源数量或事件总数异常');
     failed = true;
   }

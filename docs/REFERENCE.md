@@ -65,7 +65,7 @@
 
 | 层级 | 行为 |
 | --- | --- |
-| 上游抓取 | 并发抓取十校；单次请求 20 秒超时，对网络错误/5xx 重试 1 次；单个来源有独立错误信息 |
+| 上游抓取 | 并发抓取十六校；单次请求 20 秒超时，对网络错误/5xx 重试 1 次；单个来源有独立错误信息 |
 | 服务端内存 | 正常数据缓存 10 分钟，期间所有访客复用同一份快照，不重复请求学校网站 |
 | 磁盘快照 | `data/cache.json`（原子写入）；服务重启后可继承未过期缓存 |
 | 过期处理 | stale-while-revalidate：新访客先得到旧快照（`meta.refreshing=true`），后台只发起一次刷新；前端随后自动重新拉取 |
@@ -79,7 +79,7 @@
 
 ## HTTP API
 
-以下接口属于可选的网页 / PWA 服务端模式。原生手机 APP 不经过这些接口，直接使用 `public/native/` 抓取十校官网。
+以下接口属于可选的网页 / PWA 服务端模式。原生手机 APP 不经过这些接口，直接使用 `public/native/` 抓取十六所高校官网。
 
 ### `GET /api/events`
 
@@ -156,7 +156,7 @@
 
 ### `POST /api/refresh`
 
-立即让服务端重新抓取十校，响应结构与 `GET /api/events` 相同。成功后再在 20 秒内触发会返回 `429`：
+立即让服务端重新抓取十六校，响应结构与 `GET /api/events` 相同。成功后再在 20 秒内触发会返回 `429`：
 
 ```json
 {
@@ -234,13 +234,13 @@ npm run verify:native
 npm run verify:live
 ```
 
-- `tests/native-engine.test.mjs`：手机端抓取引擎、fflate 解压、CapacitorHttp 适配器、十校抓取合并、手机端缓存/过期刷新/限流，以及 91wllm 纯 HTML 列表与移动版详情变体。
+- `tests/native-engine.test.mjs`：手机端抓取引擎、fflate 解压、CapacitorHttp 适配器、十六校抓取合并、手机端缓存/过期刷新/限流，以及 91wllm 纯 HTML 列表与移动版详情变体。
 - `tests/mobile-shell.test.mjs`：Capacitor 配置（原生 HTTP、SystemBars 构图）、手机端模块无 Node 依赖、原生资源打包及前端自动路由到本地引擎。
 - `tests/sources.test.mjs`：各校解析与抓取逻辑（使用真实响应样本，不访问外网）；包括华科末页定位、91wllm 压缩块解压/详情补全/标题回退、武大线上入口、武汉理工访客令牌与线下/空中合并。
 - `tests/aggregator.test.mjs`：时间窗口、状态计算、首次抓取、缓存命中、过期后台刷新、部分失败保留旧数据、冷启动全失败、磁盘缓存重启继承、手动刷新冷却。
 - `tests/server.test.mjs`：API 响应结构与响应头、静态页不含事件数据、路径穿越防护、手动刷新限流、503/429 映射。
 - `tests/pwa.test.mjs`：PWA 清单、图标、Service Worker、安装引导等网页模式回归。
-- `scripts/verify-native.mjs`：用手机端抓取引擎同一套代码真正请求十校官网并校验每条字段；需要外网。最近一次运行十校全部成功，219 场记录（其中 16 场可参加，203 场近 30 天已结束）。
+- `scripts/verify-native.mjs`：用手机端抓取引擎同一套代码真正请求十六校官网并校验每条字段；需要外网。最近一次运行（2026-12-29）十六校全部成功，303 场记录（其中 19 场可参加，284 场近 30 天已结束）。
 - `scripts/verify-live.mjs`：可选的服务器抓取引擎真实校验。
 
 测试样本位于 `tests/fixtures/`，是某次真实响应的快照。若学校改版，先更新解析器与 fixtures；线上是否仍可用请以 `npm run verify:native` 为准。

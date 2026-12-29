@@ -125,7 +125,7 @@ npm run open:ios         # 用 Xcode 打开、签名并安装到 iPhone
 界面（搜索、筛选、下一场、详情、复制、分享）
 ```
 
-- 安装后**不依赖网页版后端**：联网时由手机直接访问十校官网并解析。
+- 安装后**不依赖网页版后端**：联网时由手机直接访问十六所高校官网并解析。
 - APK 内打包了可离线运行的网页界面、图标、抓取器和纯 JS 解压库 [`fflate`](public/vendor/fflate.js)（用于同平台就业站的压缩页面），不含任何预置宣讲会数据。
 - 原生 HTTP 不受浏览器 CORS 限制；涉及 POST 的武汉理工、武大请求也通过原生层发送。
 - 每台手机各自缓存最新快照；过期后打开或回到页面会在后台更新，点"立即刷新"会重新直连各校官网（20 秒冷却）。
@@ -187,11 +187,11 @@ npm run open:ios         # 用 Xcode 打开、签名并安装到 iPhone
 
 ```bash
 npm test                # node:test 离线测试，使用 tests/fixtures/ 的真实响应样本
-npm run verify:native   # 用手机端引擎同一套代码真实访问十校官网（需联网）
+npm run verify:native   # 用手机端引擎同一套代码真实访问十六所高校官网（需联网）
 npm run verify:live     # 可选：服务端抓取引擎真实校验（需联网）
 ```
 
-最近一次 `verify:native` 十校全部成功，共 219 场记录（其中 16 场可参加）。若某校改版，先更新解析器与 fixtures，再以 `npm run verify:native` 的结果为准。各测试文件的覆盖范围见[技术参考](docs/REFERENCE.md#测试与验证)。
+最近一次 `verify:native`（2026-12-29）十六校全部成功，共 303 场记录（其中 19 场可参加）。若某校改版，先更新解析器与 fixtures，再以 `npm run verify:native` 的结果为准。各测试文件的覆盖范围见[技术参考](docs/REFERENCE.md#测试与验证)。
 
 ## 文档
 
