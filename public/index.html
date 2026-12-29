@@ -39,7 +39,6 @@
 
       <nav class="site-nav" aria-label="主导航">
         <a class="nav-link is-active" href="#feed">宣讲会</a>
-        <a class="nav-link" href="#sources">信息来源</a>
         <a class="nav-link" href="#about">关于平台</a>
       </nav>
 
@@ -73,6 +72,9 @@
           </button>
           <button class="quick-chip" type="button" data-quick="online" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8m-4-4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>只看线上
+          </button>
+          <button class="quick-chip" type="button" data-quick="offline" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M6 20V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v15M14 10h3a1 1 0 0 1 1 1v9M9 8h2m-2 4h2m-2 4h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>只看线下
           </button>
           <button class="quick-chip install-chip" type="button" data-install-trigger>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v6m-2.5-2.2L12 13.3l2.5-2.5M10 18.2h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>安装到手机
@@ -194,20 +196,6 @@
           </ol>
         </section>
 
-        <section class="side-card sources-card" id="sources" aria-labelledby="sources-title">
-          <div class="side-head">
-            <div>
-              <p class="section-kicker">SOURCES</p>
-              <h3 id="sources-title">信息来源</h3>
-            </div>
-            <span class="side-badge side-badge-soft" id="sources-count">—</span>
-          </div>
-          <p class="side-desc">每次刷新都会直接访问各校官方就业信息网，并保留最近一次成功获取的数据。</p>
-          <ul class="source-list" id="source-list">
-            <li class="side-placeholder">正在连接各校官网…</li>
-          </ul>
-        </section>
-
         <section class="side-tip" aria-label="使用说明">
           <span class="tip-icon" aria-hidden="true">i</span>
           <p>本平台仅做信息聚合，具体安排、报名方式与变更请以各校原公告为准。</p>
@@ -309,6 +297,16 @@
           <button type="button" data-theme-choice="dark" aria-pressed="false">黑夜</button>
         </div>
       </div>
+      <section class="settings-section" aria-labelledby="connection-title">
+        <div class="settings-section-head">
+          <h3 id="connection-title">连接状态</h3>
+          <span class="side-badge side-badge-soft" id="sources-count">—</span>
+        </div>
+        <p class="settings-hint">每次刷新都会直接访问各校官方就业信息网，并保留最近一次成功获取的数据。</p>
+        <ul class="source-list" id="source-list">
+          <li class="side-placeholder">正在连接各校官网…</li>
+        </ul>
+      </section>
       <button class="settings-row settings-action" id="check-update" type="button">检查更新 <span aria-hidden="true">›</span></button>
       <p class="settings-hint" id="update-hint" role="status"></p>
       <a class="settings-row settings-action settings-download" id="update-download" href="#" hidden>下载安装包 <span aria-hidden="true">↓</span></a>

@@ -1753,6 +1753,17 @@ body.has-install-banner .toast { bottom: calc(106px + env(safe-area-inset-bottom
 .theme-switch { display: flex; gap: 3px; padding: 3px; border-radius: 11px; background: var(--paper-deep); }
 .theme-switch button { min-height: 36px; padding: 4px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); cursor: pointer; }
 .theme-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: 700; }
+.settings-section {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.settings-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.settings-section-head h3 { margin: 0; font-size: 1rem; font-weight: 800; }
+.settings-section .settings-hint { margin-top: 6px; font-size: 12px; line-height: 1.65; }
+.settings-section .source-list { margin-top: 4px; }
 .about-page { min-height: 55vh; padding-block: clamp(26px, 6vw, 68px) 0; }
 .about-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 24px; color: var(--green); font-weight: 700; }
 .about-page h1 { margin: 0 0 10px; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2; }

@@ -90,10 +90,23 @@ test('settings drawer exposes theme and update controls and links to the About v
   assert.match(html, /<dialog[^>]+id="settings-drawer"/);
   assert.match(html, /data-theme-choice="light"/);
   assert.match(html, /data-theme-choice="dark"/);
+  assert.match(html, /id="connection-title">连接状态</);
+  assert.match(html, /id="source-list"/);
+  assert.equal(html.includes('href="#sources"'), false, 'the main page no longer has a sources link');
+  assert.equal(html.includes('id="sources"'), false, 'the sources card moved into settings');
   assert.match(html, /id="check-update"/);
   assert.match(html, /id="update-download"/);
   assert.match(html, /id="open-about" href="#about-page"/);
   assert.match(html, /<main[^>]+id="about-page"[^>]+hidden/);
+});
+
+test('search box offers both online-only and offline-only quick filters', async () => {
+  const html = await readPublic('index.html');
+  const js = await readPublic('app.js');
+  assert.match(html, /data-quick="online"[^>]*>[\s\S]*?只看线上/);
+  assert.match(html, /data-quick="offline"[^>]*>[\s\S]*?只看线下/);
+  assert.match(js, /action === 'offline'/);
+  assert.match(js, /quick === 'offline'/);
 });
 
 test('update check compares versionCode and serves the APK through CapacitorHttp or /api/update', async () => {

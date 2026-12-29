@@ -557,6 +557,7 @@ function updateFilterControls(view) {
     const quick = button.dataset.quick;
     if (quick === 'today') button.setAttribute('aria-pressed', String(state.filters.day === 'today'));
     if (quick === 'online') button.setAttribute('aria-pressed', String(state.filters.mode === 'online'));
+    if (quick === 'offline') button.setAttribute('aria-pressed', String(state.filters.mode === 'offline'));
   }
 }
 
@@ -1371,7 +1372,7 @@ function resetFilters() {
   renderAll();
 }
 
-/** PWA shortcuts and shareable links: /?view=today|online|all|ended&school=whu&q=... */
+/** PWA shortcuts and shareable links: /?view=today|online|offline|all|ended&school=whu&q=... */
 function applyLaunchParams() {
   const params = new URLSearchParams(window.location.search);
   const view = params.get('view');
@@ -1379,6 +1380,8 @@ function applyLaunchParams() {
     Object.assign(state.filters, { day: 'today', status: 'upcoming' });
   } else if (view === 'online') {
     state.filters.mode = 'online';
+  } else if (view === 'offline') {
+    state.filters.mode = 'offline';
   } else if (view === 'ended') {
     Object.assign(state.filters, { status: 'ended', day: 'any' });
   } else if (view === 'all') {
@@ -1413,6 +1416,9 @@ function handleQuickAction(action) {
   }
   if (action === 'online') {
     applyFilterChange({ mode: state.filters.mode === 'online' ? 'all' : 'online' });
+  }
+  if (action === 'offline') {
+    applyFilterChange({ mode: state.filters.mode === 'offline' ? 'all' : 'offline' });
   }
 }
 

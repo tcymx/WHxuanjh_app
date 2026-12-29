@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "packageName": "com.jiangcheng.xuanjianghui",
-  "versionCode": 2,
-  "versionName": "1.1",
+  "versionCode": 3,
+  "versionName": "1.2",
   "minSdkVersion": 26,
-  "apkUrl": "https://raw.githubusercontent.com/tcymx/WHxuanjh_app/main/dist/JiangchengXuanjianghui-v1.1-debug.apk",
-  "sha256": "C466D11DE6FFC33A87CEF47CF1070B1A85068D3F08F2CA42134FCBA10BDF8B59",
-  "sizeBytes": 6058458,
-  "publishedAt": "2026-12-29T13:25:00+08:00",
+  "apkUrl": "https://raw.githubusercontent.com/tcymx/WHxuanjh_app/main/dist/JiangchengXuanjianghui-v1.2-debug.apk",
+  "sha256": "2C5CFED76EC97A973D4F2D478E8DD1A0C37B5C4DF54A82AEA95DC3AF6F05C1C1",
+  "sizeBytes": 6038930,
+  "publishedAt": "2026-12-29T14:33:11+08:00",
   "force": false,
   "minSupportedVersionCode": 1,
   "notes": [
-    "新增右侧设置栏：支持白天／黑夜主题切换、检查更新与关于页",
-    "来源未公布结束时间的场次按开始后两小时估算，不再长期显示进行中",
+    "信息来源移入设置中的「连接状态」，主页面更简洁",
+    "搜索框下新增「只看线下」快捷筛选",
     "覆盖武汉十所高校，抓取在手机内完成，并保留本地缓存"
   ]
 }
