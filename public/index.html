@@ -47,6 +47,9 @@
         <span class="live-dot is-busy" id="live-dot" aria-hidden="true"></span>
         <span id="header-status-text">正在连接各校官网…</span>
       </div>
+      <button class="settings-toggle" id="settings-toggle" type="button" aria-label="打开侧栏" aria-haspopup="dialog" aria-controls="settings-drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16m3-10h.01m-.01 4h.01"/></svg>
+      </button>
     </div>
   </header>
 
@@ -243,6 +246,31 @@
     </section>
   </main>
 
+  <main class="about-page container" id="about-page" aria-labelledby="about-page-title" hidden>
+    <a class="about-back" id="about-back" href="#feed">← 返回宣讲会</a>
+    <p class="section-kicker">ABOUT</p>
+    <h1 id="about-page-title" tabindex="-1">关于江城宣讲汇</h1>
+    <p class="about-intro">把散落在各校就业信息网上的宣讲会，整理成一份可搜索、可筛选的武汉高校日程。</p>
+    <div class="about-page-grid">
+      <section class="feature-card">
+        <h2>项目缘起</h2>
+        <p>秋招期间，为了找宣讲会，我常常要在不同学校的就业网站之间来回翻。江城宣讲汇因此而生，目前收录武汉十所高校的公开宣讲会。</p>
+      </section>
+      <section class="feature-card">
+        <h2>信息说明</h2>
+        <p>本项目非高校官方平台。原生 App 直接访问各校公开来源，网页模式由服务端代为获取。未公布结束时间的场次按两小时估算，具体安排与变更请以官网原文为准。</p>
+      </section>
+      <section class="feature-card">
+        <h2>反馈与贡献</h2>
+        <p>欢迎反馈解析错误、补充暂未覆盖的高校，也欢迎其他城市的同学做自己的版本。</p>
+        <div class="about-links">
+          <a href="https://github.com/tcymx/WHxuanjh_app" target="_blank" rel="noopener noreferrer">项目仓库 ↗</a>
+          <a href="https://github.com/tcymx/WHxuanjh_app/issues" target="_blank" rel="noopener noreferrer">反馈问题 ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -266,6 +294,27 @@
 
   <dialog class="event-dialog" id="event-dialog" aria-labelledby="dialog-title"></dialog>
   <dialog class="event-dialog install-dialog" id="install-dialog" aria-labelledby="install-dialog-title"></dialog>
+  <dialog class="settings-drawer" id="settings-drawer" aria-labelledby="settings-title">
+    <div class="settings-content">
+      <div class="settings-head">
+        <h2 id="settings-title">设置</h2>
+        <button class="settings-toggle" id="settings-close" type="button" aria-label="关闭侧栏" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="settings-row">
+        <strong id="theme-label">主题</strong>
+        <div class="theme-switch" id="theme-switch" role="group" aria-labelledby="theme-label">
+          <button type="button" data-theme-choice="light" aria-pressed="true">白天</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">黑夜</button>
+        </div>
+      </div>
+      <button class="settings-row settings-action" id="check-update" type="button">检查更新 <span aria-hidden="true">›</span></button>
+      <p class="settings-hint" id="update-hint" role="status"></p>
+      <a class="settings-row settings-action settings-download" id="update-download" href="#" hidden>下载安装包 <span aria-hidden="true">↓</span></a>
+      <a class="settings-row settings-action" id="open-about" href="#about-page">关于 <span aria-hidden="true">›</span></a>
+    </div>
+  </dialog>
 
   <aside class="install-banner" id="install-banner" aria-label="安装到手机提示" hidden>
     <span class="install-banner-icon" aria-hidden="true">

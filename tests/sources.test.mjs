@@ -10,6 +10,7 @@ import {
   fetchHzau,
   fetchWhu,
   fetchWhut,
+  filterByWindow,
   normalizeEvent,
   parseHustList,
   parseHzauCompany,
@@ -58,7 +59,8 @@ test('normalizeEvent fills missing place/online fallbacks and enforces the time 
   assert.equal(online.place, '线上宣讲（入口见来源详情）');
   assert.equal(online.url, 'https://example.edu/detail/a1');
   assert.equal(online.key, 'demo:a1');
-  assert.equal(online.endAt, null);
+  assert.equal(online.endAt, '2026-12-29T04:00:00.000Z');
+  assert.equal(online.endAtEstimated, true);
 
   const expired = normalizeEvent({
     id: 'a2', company: '旧场次', startAt: '2026-10-01T10:00:00+08:00', url: '/detail/a2',
@@ -67,6 +69,29 @@ test('normalizeEvent fills missing place/online fallbacks and enforces the time 
 
   const invalid = normalizeEvent({ id: 'a3', company: '坏时间', startAt: 'not-a-date' }, school, { now });
   assert.equal(invalid, null);
+});
+
+test('normalization and source window filtering use the effective end time', () => {
+  const school = { id: 'demo', name: '示例大学', listingUrl: 'https://example.edu/list' };
+  const now = new Date('2026-12-28T00:30:00+08:00');
+  const raw = { id: 'a1', company: '示例科技', startAt: '2026-11-27T22:30:00+08:00' };
+  const estimated = normalizeEvent(raw, school, { now });
+  assert.equal(estimated.endAt, '2026-11-27T16:30:00.000Z');
+  assert.equal(estimated.endAtEstimated, true);
+  assert.deepEqual(filterByWindow([raw], now), [raw]);
+
+  const afterCutoff = new Date(now.getTime() + 1);
+  assert.equal(normalizeEvent(raw, school, { now: afterCutoff }), null);
+  assert.deepEqual(filterByWindow([raw], afterCutoff), []);
+
+  for (const endAt of ['bad time', raw.startAt, '2026-11-27T22:29:00+08:00']) {
+    assert.equal(normalizeEvent({ ...raw, endAt }, school, { now }).endAtEstimated, true);
+  }
+  const knownEnd = '2026-11-28T01:00:00+08:00';
+  const explicit = normalizeEvent({ ...raw, endAt: knownEnd }, school, { now });
+  assert.equal(explicit.endAt, knownEnd);
+  assert.equal(explicit.endAtEstimated, false);
+  assert.equal(normalizeEvent(estimated, school, { now }).endAtEstimated, true);
 });
 
 test('HUST pagination is read from the page, and the newest entries live on the last page', async () => {
@@ -107,7 +132,8 @@ test('fetchHust reads the first page for pagination, then collects the latest pa
   assert.ok(target);
   assert.equal(target.startAt, '2026-12-14T15:00:00+08:00');
   assert.equal(target.place, '清洁能源大楼N102报告厅');
-  assert.equal(target.endAt, null, 'HUST lists do not publish an end time');
+  assert.equal(target.endAt, '2026-12-14T09:00:00.000Z', 'HUST lists do not publish an end time');
+  assert.equal(target.endAtEstimated, true);
   assert.equal(target.url, 'https://job.hust.edu.cn/zjob/2473985.htm');
   assert.ok(result.events.every((event) => event.company && event.place && event.startAt && event.url));
 });
@@ -186,6 +212,19 @@ test('fetchHzau enriches list items with full company names from detail pages', 
   assert.equal(second.title, '思考乐教育集团（深圳）2027届秋招宣讲会');
   assert.ok(second.company.length >= 4);
   assert.equal(second.company.endsWith('宣讲会'), false, 'a fallback name drops the trailing 宣讲会');
+});
+
+test('91wllm enriches a start-only event when its estimated end is still inside the window', async () => {
+  const listHtml = '<ul class="infoList teachinList"><li><a href="/teachin/view/id/123">示例企业宣讲会</a></li><li>报告厅</li><li>2026-11-28 09:00</li></ul>';
+  const requested = [];
+  const result = await withFetchStub((url) => {
+    requested.push(url);
+    return htmlResponse(url.endsWith('/teachin') ? listHtml : '');
+  }, () => fetchHzau({ now: new Date('2026-12-28T10:00:00+08:00') }));
+
+  assert.deepEqual(requested, ['https://hzau.91wllm.cn/teachin', 'https://hzau.91wllm.cn/teachin/view/id/123']);
+  assert.equal(result.events[0].endAt, '2026-11-28T03:00:00.000Z');
+  assert.equal(result.events[0].endAtEstimated, true);
 });
 
 test('WHU list payload exposes company, time, place and online entry links', async () => {

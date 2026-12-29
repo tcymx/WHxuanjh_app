@@ -39,16 +39,18 @@ async function makeTempCache(t) {
   return path.join(dir, 'cache.json');
 }
 
-test('eventStatus distinguishes upcoming, ongoing and ended, without inventing an end time', () => {
+test('eventStatus respects explicit times and applies a two-hour estimate across midnight', () => {
   const now = new Date('2026-12-28T10:00:00+08:00').getTime();
   assert.equal(eventStatus({ startAt: '2026-12-29T10:00:00+08:00', endAt: null }, now), 'upcoming');
   assert.equal(eventStatus({ startAt: '2026-12-28T09:00:00+08:00', endAt: '2026-12-28T11:00:00+08:00' }, now), 'ongoing');
   assert.equal(eventStatus({ startAt: '2026-12-28T09:00:00+08:00', endAt: '2026-12-28T09:30:00+08:00' }, now), 'ended');
-  // No end time: still ongoing during the Beijing calendar day, ended the next day.
   assert.equal(eventStatus({ startAt: '2026-12-28T08:00:00+08:00', endAt: null }, now), 'ongoing');
+  assert.equal(eventStatus({ startAt: '2026-12-28T08:00:00+08:00', endAt: null }, now + 1), 'ended');
   assert.equal(eventStatus({ startAt: '2026-12-27T23:00:00+08:00', endAt: null }, now), 'ended');
-  // 2026-12-28 00:30 Beijing is still 2026-12-27 in UTC; the status must use Beijing time.
-  assert.equal(eventStatus({ startAt: '2026-12-28T00:30:00+08:00', endAt: null }, new Date('2026-12-28T00:45:00+08:00').getTime()), 'ongoing');
+  const crossesMidnight = { startAt: '2026-12-27T23:00:00+08:00' };
+  const estimatedEnd = Date.parse('2026-12-28T01:00:00+08:00');
+  assert.equal(eventStatus(crossesMidnight, estimatedEnd), 'ongoing');
+  assert.equal(eventStatus(crossesMidnight, estimatedEnd + 1), 'ended');
 });
 
 test('cold cache is fetched once, filtered to the 30-day window and served from memory afterwards', async (t) => {
@@ -86,6 +88,10 @@ test('cold cache is fetched once, filtered to the 30-day window and served from 
   assert.equal(betaCalls, 1);
   assert.equal(first.events.length, 4, 'the 2026-10-01 event falls outside the window');
   assert.deepEqual(first.stats, { total: 4, active: 3, upcoming: 1, ongoing: 2, ended: 1, today: 2 });
+  const noEnd = first.events.find((e) => e.id === 'today-no-end');
+  assert.equal(noEnd.endAt, '2026-12-28T03:30:00.000Z');
+  assert.equal(noEnd.endAtEstimated, true);
+  assert.equal(first.events.find((e) => e.id === 'ongoing').endAtEstimated, false);
   assert.equal(first.meta.refreshing, false);
   assert.equal(first.meta.degraded, false);
   assert.equal(first.meta.stale, false);
@@ -222,7 +228,7 @@ test('disk cache survives a restart and is served without hitting upstream while
   let calls = 0;
   const alpha = source('alpha', async () => {
     calls += 1;
-    return { events: [event('alpha', 'a1', '2026-12-29T10:00:00+08:00', '2026-12-29T11:00:00+08:00', '跨进程缓存场次')] };
+    return { events: [event('alpha', 'a1', '2026-11-28T08:30:00+08:00', null, '跨进程缓存场次')] };
   });
   const options = { cacheFile, ttlMs: 600_000, forceCooldownMs: 0, now: () => new Date(T0), logger: SILENT };
   const first = new TalkAggregator({ ...options, sources: [alpha] });
@@ -232,10 +238,14 @@ test('disk cache survives a restart and is served without hitting upstream while
   const second = new TalkAggregator({ ...options, sources: [alpha] });
   await second.init();
   assert.ok(second.memory);
+  assert.equal(second.memory.sources.alpha.events[0].endAt, null, 'the persisted data still has the legacy shape');
   const snapshot = await second.getSnapshot();
   assert.equal(calls, 1, 'a fresh disk cache must be served without a network call');
-  assert.equal(snapshot.events.length, 1);
+  assert.equal(snapshot.events.length, 1, 'an end within the window keeps an event whose start was outside it');
   assert.equal(snapshot.events[0].company, '跨进程缓存场次');
+  assert.equal(snapshot.events[0].endAt, '2026-11-28T02:30:00.000Z');
+  assert.equal(snapshot.events[0].endAtEstimated, true);
+  assert.equal(snapshot.events[0].status, 'ended');
 });
 
 test('manual refresh is coalesced and rate-limited by a short cooldown', async (t) => {

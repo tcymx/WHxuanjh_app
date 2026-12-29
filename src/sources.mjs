@@ -6,6 +6,7 @@
 
 import { createFetchAdapter, createHttpClient } from '../public/native/http.js';
 import * as native from '../public/native/sources.js';
+import { resolveEventTiming } from '../public/native/event-time.js';
 
 export const {
   PAST_WINDOW_DAYS,
@@ -43,11 +44,7 @@ export const fetch91wllm = withHttp(native.fetch91wllm);
 /** Keep the old utility export for compatibility; the aggregator does its own filtering. */
 export function filterByWindow(events, now = new Date(), windowDays = PAST_WINDOW_DAYS) {
   const cutoff = now.getTime() - windowDays * DAY_MS;
-  return events.filter((event) => {
-    const endMs = new Date(event.endAt || event.startAt).getTime();
-    const startMs = new Date(event.startAt).getTime();
-    return Math.max(Number.isFinite(endMs) ? endMs : 0, Number.isFinite(startMs) ? startMs : 0) >= cutoff;
-  });
+  return events.filter((event) => resolveEventTiming(event)?.endMs >= cutoff);
 }
 
 export const SOURCE_DEFS = native.SOURCE_DEFS.map((def) => ({ ...def, fetch: withHttp(def.fetch) }));

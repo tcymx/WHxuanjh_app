@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.jiangcheng.xuanjianghui",
+  "versionCode": 2,
+  "versionName": "1.1",
+  "minSdkVersion": 26,
+  "apkUrl": "https://raw.githubusercontent.com/tcymx/WHxuanjh_app/main/dist/JiangchengXuanjianghui-v1.1-debug.apk",
+  "sha256": "C466D11DE6FFC33A87CEF47CF1070B1A85068D3F08F2CA42134FCBA10BDF8B59",
+  "sizeBytes": 6058458,
+  "publishedAt": "2026-12-29T13:25:00+08:00",
+  "force": false,
+  "minSupportedVersionCode": 1,
+  "notes": [
+    "新增右侧设置栏：支持白天／黑夜主题切换、检查更新与关于页",
+    "来源未公布结束时间的场次按开始后两小时估算，不再长期显示进行中",
+    "覆盖武汉十所高校，抓取在手机内完成，并保留本地缓存"
+  ]
+}

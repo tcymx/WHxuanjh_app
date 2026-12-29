@@ -59,7 +59,7 @@
 
 ### 方式一：安装安卓 APK（最快）
 
-1. 下载 [JiangchengXuanjianghui-v2.1.0-debug.apk](dist/JiangchengXuanjianghui-v2.1.0-debug.apk)（约 6.1 MB，Android 8.0+，已接入 10 所高校）。
+1. 下载 [JiangchengXuanjianghui-v1.1-debug.apk](dist/JiangchengXuanjianghui-v1.1-debug.apk)（约 6.1 MB，Android 8.0+，已接入 10 所高校）。
 2. 传到手机后用文件管理器打开，按系统提示允许"安装未知来源应用"。
 3. 从桌面 **江城宣讲汇** 图标启动，首次打开保持联网即可。
 
@@ -69,7 +69,7 @@
 <summary>校验安装包</summary>
 
 ```
-SHA-256: B58D60F9574945E35CD8C06E4693AFBFE79A803A61C933FDA753F64958E7D781
+SHA-256: C466D11DE6FFC33A87CEF47CF1070B1A85068D3F08F2CA42134FCBA10BDF8B59
 ```
 
 </details>
@@ -148,7 +148,7 @@ npm run open:ios         # 用 Xcode 打开、签名并安装到 iPhone
 | 武汉大学 | [招聘会列表](https://xsjy.whu.edu.cn/frontpage/whu/html/recruitmentFairList.html?) | 页面令牌 + 公开 AJAX 接口 |
 | 中南财经政法大学 | [就业信息网](https://jyzx.zuel.edu.cn/home/career?type=1) | Vue SPA 的三类公开 JSON 接口 |
 
-各校的解析细节、取数上限与已知差异见[技术参考](docs/REFERENCE.md#信息来源与抓取方式)。时间统一按 **Asia/Shanghai** 解析，状态（即将开始／进行中／已结束）在每次响应与渲染时重新计算。
+各校的解析细节、取数上限与已知差异见[技术参考](docs/REFERENCE.md#信息来源与抓取方式)。时间统一按 **Asia/Shanghai** 解析和显示。缺少有效结束时间时，按开始时间加 2 小时计算预计结束时间；状态（即将开始／进行中／已结束）在每次响应与渲染时按此规则重新计算。
 
 > 请礼貌使用：不要把缓存或刷新间隔调得过短，避免给各校官网带来额外压力。
 
@@ -166,7 +166,7 @@ npm run open:ios         # 用 Xcode 打开、签名并安装到 iPhone
 ├── public/
 │   ├── index.html             # 页面外壳（仅骨架，无宣讲会记录）
 │   ├── app.js                 # 原生 ES Module 前端逻辑
-│   ├── native/                # 手机端抓取引擎（http/sources/aggregator/runtime）
+│   ├── native/                # 抓取引擎与共享核心（http/sources/event-time/core-aggregator/aggregator/runtime）
 │   ├── styles.css             # 响应式视觉样式
 │   ├── vendor/fflate.js       # 解压库
 │   └── manifest.webmanifest   # PWA 元信息
@@ -197,7 +197,7 @@ npm run verify:live     # 可选：服务端抓取引擎真实校验（需联网
 
 - **学校改版会让解析器失效**：目前是针对各站 HTML／公开 JSON 的定向解析；失败时页面会标记来源异常并保留旧数据，不会白屏。
 - **每校只取最新一页／几页**，再按 30 天窗口保留，不是全量历史档案；手机快照仅存本机，不跨设备同步。
-- **少数来源缺少结束时间**（中南财大、华中科大），界面会标注"结束待定"，不会编造时长。
+- **少数来源缺少结束时间**（如中南财大、华中科大），展示的预计结束时间不是学校公告，实际安排以来源详情为准。
 - **debug 签名 APK** 适合试用；正式发布需 release keystore，iOS 需 macOS + Xcode 签名。
 - **网页 / PWA 模式** 仍需 Node 服务端代理，与"抓取在手机 APP 里"互不影响。
 - **暂无用户系统、收藏与推送**，后续可考虑订阅提醒、一键加入日历等。

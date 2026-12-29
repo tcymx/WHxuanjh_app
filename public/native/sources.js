@@ -6,6 +6,7 @@
  * server-side adapters so the UI keeps receiving the same unified schema. */
 
 import { strFromU8, unzlibSync } from '../vendor/fflate.js';
+import { resolveEventTiming } from './event-time.js';
 
 export const PAST_WINDOW_DAYS = 30;
 export const DAY_MS = 24 * 60 * 60 * 1000;
@@ -115,10 +116,12 @@ export function normalizeEvent(raw, school, { now = new Date(), windowDays = PAS
 
   let startAt = raw.startAt;
   if (!startAt) startAt = raw.startTime ? dateTimeToIso(raw.startTime) : combineShanghai(raw.date, raw.time);
-  if (!startAt || Number.isNaN(new Date(startAt).getTime())) return null;
-
-  let endAt = raw.endAt || (raw.endTime ? dateTimeToIso(raw.endTime) : null);
-  if (endAt && new Date(endAt).getTime() <= new Date(startAt).getTime()) endAt = null;
+  const timing = resolveEventTiming({
+    startAt,
+    endAt: raw.endAt || (raw.endTime ? dateTimeToIso(raw.endTime) : null),
+    endAtEstimated: raw.endAtEstimated,
+  });
+  if (!timing) return null;
 
   const mode = raw.mode === 'online' ? 'online' : 'offline';
   const company = cleanText(raw.company) || cleanText(raw.title) || '未注明单位';
@@ -146,7 +149,8 @@ export function normalizeEvent(raw, school, { now = new Date(), windowDays = PAS
     company,
     title,
     startAt,
-    endAt: endAt || null,
+    endAt: timing.endAt,
+    endAtEstimated: timing.endAtEstimated,
     place,
     placeUrl,
     mode,
@@ -157,7 +161,7 @@ export function normalizeEvent(raw, school, { now = new Date(), windowDays = PAS
 
   if (raw.keepWithoutWindow !== true && windowDays !== null) {
     const cutoff = now.getTime() - windowDays * DAY_MS;
-    if (!(new Date(event.endAt || event.startAt).getTime() >= cutoff)) return null;
+    if (timing.endMs < cutoff) return null;
   }
   return event;
 }
@@ -439,8 +443,8 @@ export async function fetch91wllm({ schoolId = 'hzau', now = new Date(), windowD
     html = await http.text(`${site.base}/teachin`, { headers: listHeaders, retries: 0 });
   }
   const rawItems = parseHzauList(html, site.base);
-  const cutoff = now.getTime() - windowDays * DAY_MS;
-  const relevant = rawItems.filter((item) => new Date(item.endAt || item.startAt).getTime() >= cutoff);
+  const cutoff = windowDays === null ? -Infinity : now.getTime() - windowDays * DAY_MS;
+  const relevant = rawItems.filter((item) => resolveEventTiming(item)?.endMs >= cutoff);
 
   const enriched = await mapLimit(relevant, 4, async (item) => {
     try {
