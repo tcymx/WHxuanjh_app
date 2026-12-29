@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "packageName": "com.jiangcheng.xuanjianghui",
-  "versionCode": 1,
-  "versionName": "1.0",
+  "versionCode": 2,
+  "versionName": "1.1",
   "minSdkVersion": 26,
-  "apkUrl": "https://raw.githubusercontent.com/tcymx/WHxuanjh_app/main/dist/JiangchengXuanjianghui-v1.0-debug.apk",
-  "sha256": "B58D60F9574945E35CD8C06E4693AFBFE79A803A61C933FDA753F64958E7D781",
-  "sizeBytes": 6065509,
-  "publishedAt": "2026-12-28T19:35:15+08:00",
+  "apkUrl": "https://raw.githubusercontent.com/tcymx/WHxuanjh_app/main/dist/JiangchengXuanjianghui-v1.1-debug.apk",
+  "sha256": "C466D11DE6FFC33A87CEF47CF1070B1A85068D3F08F2CA42134FCBA10BDF8B59",
+  "sizeBytes": 6058458,
+  "publishedAt": "2026-12-29T13:25:00+08:00",
   "force": false,
   "minSupportedVersionCode": 1,
   "notes": [
-    "覆盖武汉十所高校：武汉理工、华中科大、华中农大、武大、华中师大、中南财大、中国地大、武科大、湖大、中南民大",
-    "抓取引擎运行在手机内，通过原生 HTTP 直连各校官网，不经过中心服务器",
-    "本地缓存 10 分钟 TTL，断网时可查看上次成功快照"
+    "新增右侧设置栏：支持白天／黑夜主题切换、检查更新与关于页",
+    "来源未公布结束时间的场次按开始后两小时估算，不再长期显示进行中",
+    "覆盖武汉十所高校，抓取在手机内完成，并保留本地缓存"
   ]
 }

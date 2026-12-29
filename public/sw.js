@@ -1,6 +1,6 @@
 /* 江城宣讲汇 service worker — app-shell cache + offline navigation fallback.
  * Bump VERSION whenever the shell asset list or caching strategy changes. */
-const VERSION = 'v5';
+const VERSION = 'v7';
 const SHELL_CACHE = `whu-talk-shell-${VERSION}`;
 const OFFLINE_DOCUMENT = '/index.html';
 
@@ -9,6 +9,8 @@ const SHELL_ASSETS = [
   '/index.html',
   '/styles.css',
   '/app.js',
+  '/native/event-time.js',
+  '/native/core-aggregator.js',
   '/favicon.svg',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
@@ -45,6 +47,7 @@ self.addEventListener('fetch', (event) => {
   // Live data always comes from the network. The page keeps its own last-good
   // snapshot in localStorage, so caching /api here would only risk stale data.
   if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname === '/version.json') return;
   if (url.pathname === '/sw.js') return;
 
   if (request.mode === 'navigate') {

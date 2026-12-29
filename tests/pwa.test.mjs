@@ -74,6 +74,7 @@ test('service worker precaches every shell asset and bypasses /api for fresh dat
   const assets = [...assetsBlock[1].matchAll(/'([^']+)'/g)].map((match) => match[1]);
   assert.ok(assets.includes('/index.html'));
   assert.ok(assets.includes('/app.js'));
+  assert.ok(assets.includes('/native/event-time.js'));
   assert.ok(assets.includes('/styles.css'));
   assert.ok(assets.includes('/manifest.webmanifest'));
   for (const asset of assets) {
@@ -81,6 +82,31 @@ test('service worker precaches every shell asset and bypasses /api for fresh dat
     assert.ok(asset.startsWith('/'), `shell asset should be root-relative: ${asset}`);
     await exists(asset.slice(1));
   }
+});
+
+test('settings drawer exposes theme and update controls and links to the About view', async () => {
+  const html = await readPublic('index.html');
+  assert.match(html, /id="settings-toggle"[^>]+aria-controls="settings-drawer"/);
+  assert.match(html, /<dialog[^>]+id="settings-drawer"/);
+  assert.match(html, /data-theme-choice="light"/);
+  assert.match(html, /data-theme-choice="dark"/);
+  assert.match(html, /id="check-update"/);
+  assert.match(html, /id="update-download"/);
+  assert.match(html, /id="open-about" href="#about-page"/);
+  assert.match(html, /<main[^>]+id="about-page"[^>]+hidden/);
+});
+
+test('update check compares versionCode and serves the APK through CapacitorHttp or /api/update', async () => {
+  const js = await readPublic('app.js');
+  assert.match(js, /UPDATE_MANIFEST_URL = 'https:\/\/raw\.githubusercontent\.com\//);
+  assert.match(js, /fetch\('\.\/version\.json', \{ cache: 'no-store' \}\)/);
+  assert.match(js, /fetch\('\/api\/update', \{ cache: 'no-store' \}\)/);
+  assert.match(js, /createCapacitorHttpAdapter/);
+  assert.match(js, /remote\.versionCode > local\.versionCode/);
+  assert.match(js, /window\.open\(url, '_system'\)/);
+
+  const sw = await readPublic('sw.js');
+  assert.match(sw, /url\.pathname === '\/version\.json'\) return/);
 });
 
 test('front-end registers the service worker, supports install and share flows, and App shortcuts', async () => {

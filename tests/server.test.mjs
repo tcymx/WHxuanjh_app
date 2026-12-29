@@ -249,3 +249,34 @@ test('HTTP layer serialises RateLimitError and refreshes fail closed without lea
   assert.equal(refreshJson.error.retryAfterSeconds, 17);
   assert.deepEqual(refreshJson.current.events, []);
 });
+
+test('version.json reflects the Android build version and /api/update proxies the manifest', async (t) => {
+  const stubAggregator = { health() { return { status: 'ok' }; } };
+  const base = await startServer(t, createApp({ aggregator: stubAggregator, publicDir: PUBLIC_DIR, logger: SILENT }));
+
+  const versionResponse = await fetch(`${base}/version.json`);
+  assert.equal(versionResponse.status, 200);
+  const version = await versionResponse.json();
+  assert.equal(version.versionCode, 2);
+  assert.equal(version.versionName, '1.1');
+
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, options) => {
+    if (String(url).startsWith('http://127.0.0.1:')) return originalFetch(url, options);
+    calls.push(String(url));
+    return new Response(JSON.stringify({ versionCode: 2, versionName: '1.1', apkUrl: 'https://example.com/app.apk' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  };
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const update = await fetch(`${base}/api/update`);
+  assert.equal(update.status, 200);
+  assert.equal((await update.json()).versionName, '1.1');
+  assert.equal(calls.length, 1);
+  assert.match(calls[0], /^https:\/\/raw\.githubusercontent\.com\//);
+
+  const wrongMethod = await fetch(`${base}/api/update`, { method: 'POST' });
+  assert.equal(wrongMethod.status, 405);
+});

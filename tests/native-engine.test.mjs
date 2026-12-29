@@ -1,9 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { createCapacitorHttpAdapter, createHttpClient, isNativeShell, makeResponse } from '../public/native/http.js';
 import { parseHzauCompany, parseHzauList, SOURCE_DEFS } from '../public/native/sources.js';
-import { OnDeviceAggregator } from '../public/native/aggregator.js';
+import { CoreAggregator } from '../public/native/core-aggregator.js';
+import { NATIVE_CACHE_KEY, NATIVE_CACHE_VERSION, OnDeviceAggregator } from '../public/native/aggregator.js';
+import { TalkAggregator } from '../src/aggregator.mjs';
 
 const SILENT = { info() {}, warn() {}, error() {} };
 const fixture = (name) => readFile(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
@@ -166,7 +171,9 @@ test('on-device aggregator runs all ten real scrape adapters against captured re
   const hustEvent = snapshot.events.find((event) => event.company === '华润燃气2027届校园招聘宣讲会');
   assert.ok(hustEvent);
   assert.equal(hustEvent.place, '清洁能源大楼N102报告厅');
-  assert.equal(hustEvent.endAt, null);
+  assert.equal(hustEvent.endAt, '2026-12-14T09:00:00.000Z');
+  assert.equal(hustEvent.endAtEstimated, true);
+  assert.equal(whutEvent.endAtEstimated, false);
 
   const hzauEvent = snapshot.events.find((event) => event.id === '258678');
   assert.ok(hzauEvent);
@@ -216,6 +223,33 @@ test('on-device aggregator runs all ten real scrape adapters against captured re
   assert.equal(refreshedAgain.status, 200);
 });
 
+test('phone aggregator repairs old cached end times without hitting the network', async () => {
+  const storage = memoryStorage();
+  let nowMs = Date.parse('2026-12-28T00:30:00+08:00');
+  let calls = 0;
+  const source = {
+    id: 'demo', name: '示例大学', shortName: '示例',
+    fetch: async () => { calls += 1; return { events: [] }; },
+  };
+  storage.setItem(NATIVE_CACHE_KEY, JSON.stringify({
+    version: NATIVE_CACHE_VERSION, nextRefreshAt: '2026-12-28T02:00:00+08:00',
+    sources: { demo: { status: 'ok', events: [
+      { key: 'cutoff', startAt: '2026-11-27T22:30:00+08:00', endAt: null },
+      { key: 'overnight', startAt: '2026-12-27T23:00:00+08:00', endAt: 'invalid' },
+    ] } },
+  }));
+  const aggregator = new OnDeviceAggregator({ storage, sources: [source], now: () => new Date(nowMs), logger: SILENT });
+  const snapshot = await aggregator.getSnapshot();
+  assert.deepEqual(snapshot.events.map(({ key, endAt, endAtEstimated, status }) => ({ key, endAt, endAtEstimated, status })), [
+    { key: 'cutoff', endAt: '2026-11-27T16:30:00.000Z', endAtEstimated: true, status: 'ended' },
+    { key: 'overnight', endAt: '2026-12-27T17:00:00.000Z', endAtEstimated: true, status: 'ongoing' },
+  ]);
+  nowMs = Date.parse('2026-12-28T01:00:00+08:00') + 1;
+  const later = await aggregator.getSnapshot();
+  assert.deepEqual(later.events.map(({ key, status }) => [key, status]), [['overnight', 'ended']]);
+  assert.equal(calls, 0);
+});
+
 test('phone aggregator keeps last-good data on a single source failure and returns 503 on a cold total outage', async () => {
   let fail = false;
   let calls = 0;
@@ -252,4 +286,34 @@ test('phone aggregator keeps last-good data on a single source failure and retur
   const down = await downResponse.json();
   assert.equal(down.error.code, 'ALL_SOURCES_FAILED');
   assert.equal(down.sources.length, 2);
+});
+
+test('server and on-device aggregators share one core and produce the same snapshot', async (t) => {
+  assert.ok(TalkAggregator.prototype instanceof CoreAggregator);
+  assert.ok(OnDeviceAggregator.prototype instanceof CoreAggregator);
+
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'wuhan-talk-shared-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+
+  const source = {
+    id: 'alpha', name: 'alpha大学', shortName: 'alpha大', listingUrl: 'https://example.edu/alpha',
+    fetch: async () => ({
+      availableTotal: 3,
+      events: [{
+        id: 'a1', key: 'alpha:a1', schoolId: 'alpha', schoolName: 'alpha大学', schoolShort: 'alpha大',
+        company: '甲公司', title: '甲公司宣讲', startAt: '2026-12-28T10:00:00+08:00', endAt: null,
+        place: '报告厅', placeUrl: '', mode: 'offline', type: '线下宣讲会', url: 'https://example.edu/alpha/a1',
+      }],
+    }),
+  };
+  const now = () => new Date(nowIso);
+  const server = new TalkAggregator({ cacheFile: `${dir}/cache.json`, sources: [source], now, logger: SILENT });
+  const mobile = new OnDeviceAggregator({ http: {}, sources: [source], storage: memoryStorage(), now, logger: SILENT });
+  const serverSnapshot = await server.getSnapshot();
+  const mobileSnapshot = await mobile.getSnapshot();
+  assert.deepEqual(serverSnapshot.events, mobileSnapshot.events);
+  assert.deepEqual(serverSnapshot.stats, mobileSnapshot.stats);
+  assert.deepEqual(serverSnapshot.sources, mobileSnapshot.sources);
+  assert.equal(serverSnapshot.events[0].endAtEstimated, true);
+  assert.equal(mobileSnapshot.meta.dataLocation, 'device');
 });

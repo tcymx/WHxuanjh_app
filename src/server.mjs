@@ -97,6 +97,32 @@ async function serveStatic(req, res, pathname, publicDir) {
  * an ephemeral port and a mocked aggregator without touching real schools.
  */
 export function createApp({ aggregator, publicDir, logger = console }) {
+  const localVersion = (() => {
+    const gradlePath = path.resolve(publicDir, '..', 'mobile', 'android', 'app', 'build.gradle');
+    return fs.readFile(gradlePath, 'utf8').then((gradle) => ({
+      versionCode: Number(gradle.match(/versionCode\s+(\d+)/)?.[1]),
+      versionName: gradle.match(/versionName\s+"([^"]+)"/)?.[1],
+    })).catch(() => null);
+  })();
+
+  const serveUpdateManifest = async (res, method) => {
+    if (method !== 'GET' && method !== 'HEAD') return sendJson(res, 405, { error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 GET' } }, { head: method === 'HEAD' });
+    try {
+      const response = await fetch('https://raw.githubusercontent.com/tcymx/WHxuanjh_app/main/update.json', {
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) throw new Error(`上游返回 HTTP ${response.status}`);
+      const payload = await response.json();
+      if (!Number.isInteger(payload?.versionCode) || typeof payload?.apkUrl !== 'string' || !payload.apkUrl.startsWith('https://')) {
+        throw new Error('更新清单格式无效');
+      }
+      return sendJson(res, 200, payload, { head: method === 'HEAD' });
+    } catch (error) {
+      logger.warn('[update] 获取更新清单失败', error?.message || String(error));
+      return sendJson(res, 502, { error: { code: 'UPDATE_UNAVAILABLE', message: '暂无法获取更新信息' } });
+    }
+  };
+
   return async function handleRequest(req, res) {
     let requestUrl;
     try {
@@ -125,6 +151,15 @@ export function createApp({ aggregator, publicDir, logger = console }) {
       if (pathname === '/api/health') {
         if (method !== 'GET' && method !== 'HEAD') return sendJson(res, 405, { error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 GET' } });
         return sendJson(res, 200, aggregator.health(), { head: method === 'HEAD' });
+      }
+
+      if (pathname === '/api/update') return await serveUpdateManifest(res, method);
+
+      if (pathname === '/version.json') {
+        if (method !== 'GET' && method !== 'HEAD') return sendText(res, 405, 'Method Not Allowed');
+        const version = await localVersion;
+        if (!version || !Number.isInteger(version.versionCode) || !version.versionName) return sendText(res, 404, 'Not Found');
+        return sendJson(res, 200, version, { head: method === 'HEAD' });
       }
 
       if (pathname.startsWith('/api/')) {

@@ -1,8 +1,12 @@
 /* 江城宣讲汇 — front-end controller (vanilla ES modules, no build step) */
 
+import { eventStatus as statusOf, resolveEventTiming } from './native/event-time.js';
+
 const EVENTS_ENDPOINT = '/api/events';
 const REFRESH_ENDPOINT = '/api/refresh';
 const CACHE_KEY = 'wuhan-campus-talks.cache.v2';
+const THEME_KEY = 'wuhan-campus-talks.theme';
+const UPDATE_MANIFEST_URL = 'https://raw.githubusercontent.com/tcymx/WHxuanjh_app/main/update.json';
 const INSTALL_DISMISS_KEY = 'wuhan-campus-talks.install-dismissed-until';
 const CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const INSTALL_DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -59,6 +63,7 @@ const state = {
   hasServerData: false,
   localCacheSavedAt: 0,
   lastFetchAt: 0,
+  lastRenderAt: 0,
   fetchController: null,
   followUpTimer: null,
   followUps: 0,
@@ -165,17 +170,6 @@ function relativeDay(ms, nowMs) {
   return `${parts.month}月${parts.day}日 ${WEEKDAYS[parts.weekday]}`;
 }
 
-function statusOf(event, nowMs) {
-  const startMs = toMs(event.startAt);
-  if (!Number.isFinite(startMs)) return 'ended';
-  if (nowMs < startMs) return 'upcoming';
-  const endMs = event.endAt ? toMs(event.endAt) : NaN;
-  if (Number.isFinite(endMs)) return nowMs <= endMs ? 'ongoing' : 'ended';
-  // Matches the server: without an end time, the event stays "ongoing" through
-  // its Beijing calendar day instead of inventing a duration.
-  return dayKey(startMs) === dayKey(nowMs) ? 'ongoing' : 'ended';
-}
-
 function sortActive(events) {
   return [...events].sort((a, b) => {
     const delta = toMs(a.startAt) - toMs(b.startAt);
@@ -215,13 +209,18 @@ function groupByDay(events, nowMs) {
   return [...groups.values()];
 }
 
+function endClockText({ startMs, endMs }) {
+  const endDay = dayKey(endMs);
+  if (dayKey(startMs) === endDay) return formatClock(endMs);
+  if (dayKey(startMs + 24 * 60 * 60 * 1000) === endDay) return `次日 ${formatClock(endMs)}`;
+  return `${formatFullDate(endMs)} ${formatClock(endMs)}`;
+}
+
 function fullTimeText(event) {
-  const startMs = toMs(event.startAt);
-  const endMs = event.endAt ? toMs(event.endAt) : NaN;
-  let text = `${formatFullDate(startMs)} ${formatClock(startMs)}`;
-  if (Number.isFinite(endMs)) text += `–${formatClock(endMs)}`;
-  else text += ' 开始（来源未公布结束时间）';
-  return text;
+  const timing = resolveEventTiming(event);
+  if (!timing) return '时间暂不详';
+  const { startMs, endAtEstimated } = timing;
+  return `${formatFullDate(startMs)} ${formatClock(startMs)}–${endClockText(timing)}${endAtEstimated ? '（结束时间为估算，来源未公布）' : ''}`;
 }
 
 function schoolClass(id) {
@@ -321,6 +320,7 @@ function hasActiveFilters() {
 
 function renderAll({ rebuildFilters = false } = {}) {
   const nowMs = Date.now();
+  state.lastRenderAt = nowMs;
   const view = computeView(nowMs);
   renderHeaderStatus();
   renderNextCard(nowMs);
@@ -335,6 +335,15 @@ function renderAll({ rebuildFilters = false } = {}) {
   renderUpdatedLabel();
   renderRefreshButton();
   $('footer-year').textContent = String(new Date().getFullYear());
+}
+
+function renderTimeChanges() {
+  const nowMs = Date.now();
+  if (!state.data || !state.lastRenderAt) return;
+  if (dayKey(nowMs) !== dayKey(state.lastRenderAt)
+    || state.data.events.some((event) => statusOf(event, nowMs) !== statusOf(event, state.lastRenderAt))) {
+    renderAll();
+  }
 }
 
 function isBackgroundRefreshing() {
@@ -454,12 +463,12 @@ function renderNextCard(nowMs) {
 
   const status = statusOf(nextEvent, nowMs);
   const startMs = toMs(nextEvent.startAt);
-  const endMs = nextEvent.endAt ? toMs(nextEvent.endAt) : NaN;
   const when = status === 'ongoing'
     ? `正在进行 · ${formatClock(startMs)} 开始`
     : `${relativeDay(startMs, nowMs)} ${formatClock(startMs)}`;
   const startParts = partsOf(startMs);
-  const time = `${startParts.month}月${startParts.day}日（${WEEKDAYS[startParts.weekday]}） ${formatClock(startMs)}${Number.isFinite(endMs) ? `–${formatClock(endMs)}` : ''}`;
+  const timing = resolveEventTiming(nextEvent);
+  const time = `${startParts.month}月${startParts.day}日（${WEEKDAYS[startParts.weekday]}） ${formatClock(startMs)}${timing ? `–${endClockText(timing)}${timing.endAtEstimated ? '（估算）' : ''}` : ''}`;
   const theme = nextEvent.title && nextEvent.title !== nextEvent.company
     ? `<p class="next-title">${escapeHtml(nextEvent.title)}</p>`
     : '';
@@ -612,9 +621,10 @@ function dateHeadingMarkup(group, nowMs) {
 function eventCardMarkup(event, nowMs) {
   const status = statusOf(event, nowMs);
   const startMs = toMs(event.startAt);
-  const endMs = event.endAt ? toMs(event.endAt) : NaN;
+  const timing = resolveEventTiming(event);
   const start = formatClock(startMs);
-  const end = Number.isFinite(endMs) ? formatClock(endMs) : '';
+  const end = timing ? endClockText(timing) : '';
+  const estimated = timing?.endAtEstimated;
   const theme = event.title && event.title !== event.company
     ? `<p class="event-title"><span>主题</span>${escapeHtml(event.title)}</p>`
     : '';
@@ -627,9 +637,10 @@ function eventCardMarkup(event, nowMs) {
 
   return `
     <article class="event-card ${cls} ${status === 'ended' ? 'is-ended' : ''}" data-key="${escapeHtml(event.key)}">
-      <div class="event-time" aria-label="举办时间 ${escapeHtml(formatFullDate(startMs))} ${start}${end ? ` 至 ${end}` : ''}">
+      <div class="event-time" aria-label="举办时间 ${escapeHtml(fullTimeText(event))}">
         <span class="time-start">${start}</span>
-        ${end ? `<span class="time-end">${end}</span>` : '<span class="time-note" title="来源列表未公布结束时间">结束待定</span>'}
+        ${end ? `<span class="time-end">${end}</span>` : ''}
+        ${estimated ? '<span class="time-note" title="来源未公布结束时间，按开始后两小时估算">估算</span>' : ''}
       </div>
       <div class="event-main">
         <div class="event-tags">
@@ -1423,6 +1434,133 @@ async function handleEmptyAction(action) {
    Event wiring
    -------------------------------------------------------------------------- */
 
+async function readLocalVersion() {
+  const response = await fetch('./version.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error('无法读取本地版本');
+  const data = await response.json();
+  if (!Number.isInteger(data?.versionCode)) throw new Error('本地版本格式无效');
+  return data;
+}
+
+async function readRemoteManifest() {
+  if (!state.isNativeApp) {
+    const response = await fetch('/api/update', { cache: 'no-store' });
+    if (!response.ok) throw new Error('无法获取更新信息');
+    return await response.json();
+  }
+  const { createCapacitorHttpAdapter, createHttpClient } = await import('./native/http.js');
+  const http = createHttpClient(createCapacitorHttpAdapter());
+  const response = await http.request(UPDATE_MANIFEST_URL, { retries: 0, timeoutMs: 10_000 });
+  if (!response.ok) throw new Error(`上游返回 HTTP ${response.status}`);
+  return await response.json();
+}
+
+function setupSettings() {
+  const toggle = $('settings-toggle');
+  const drawer = $('settings-drawer');
+  const themeSwitch = $('theme-switch');
+  const updateHint = $('update-hint');
+  const updateDownload = $('update-download');
+  const updateButton = $('check-update');
+  let checkingUpdate = false;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const colorScheme = document.querySelector('meta[name="color-scheme"]');
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference;
+  try { preference = localStorage.getItem(THEME_KEY); } catch { /* optional storage */ }
+  if (preference !== 'light' && preference !== 'dark') preference = null;
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeColor.content = theme === 'dark' ? '#141f1a' : '#0e6b4c';
+    colorScheme.content = theme;
+    for (const button of themeSwitch.querySelectorAll('[data-theme-choice]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
+    }
+  }
+
+  const applyPreference = () => applyTheme(preference ?? (systemTheme.matches ? 'dark' : 'light'));
+  applyPreference();
+  systemTheme.addEventListener('change', applyPreference);
+  themeSwitch.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-theme-choice]');
+    if (!button) return;
+    preference = button.dataset.themeChoice;
+    applyPreference();
+    try { localStorage.setItem(THEME_KEY, preference); } catch { /* optional storage */ }
+  });
+
+  toggle.addEventListener('click', () => {
+    drawer.showModal();
+    toggle.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('modal-open');
+  });
+  $('settings-close').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('click', (event) => {
+    if (event.target === drawer) drawer.close();
+  });
+  drawer.addEventListener('close', () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    updateHint.textContent = '';
+    updateDownload.hidden = true;
+    if (!document.querySelector('dialog[open]')) document.body.classList.remove('modal-open');
+  });
+
+  async function checkForUpdate() {
+    if (checkingUpdate) return;
+    checkingUpdate = true;
+    updateButton.disabled = true;
+    updateHint.textContent = '正在检查更新…';
+    updateDownload.hidden = true;
+    try {
+      const [local, remote] = await Promise.all([readLocalVersion(), readRemoteManifest()]);
+      if (!Number.isInteger(remote?.versionCode) || typeof remote?.apkUrl !== 'string' || !remote.apkUrl.startsWith('https://')) {
+        throw new Error('更新清单格式无效');
+      }
+      if (remote.versionCode > local.versionCode) {
+        const note = Array.isArray(remote.notes) && remote.notes[0] ? `：${remote.notes[0]}` : '';
+        updateHint.textContent = `发现新版本 ${remote.versionName || remote.versionCode}${note}`;
+        updateDownload.href = remote.apkUrl;
+        updateDownload.hidden = false;
+      } else {
+        updateHint.textContent = `已是最新版本 ${local.versionName}`;
+      }
+    } catch {
+      updateHint.textContent = '检查更新失败，请稍后重试';
+    } finally {
+      updateButton.disabled = false;
+      checkingUpdate = false;
+    }
+  }
+
+  updateButton.addEventListener('click', checkForUpdate);
+  updateDownload.addEventListener('click', (event) => {
+    event.preventDefault();
+    const url = updateDownload.getAttribute('href');
+    if (!url || !url.startsWith('https://')) return;
+    if (state.isNativeApp) window.open(url, '_system');
+    else window.open(url, '_blank', 'noopener');
+  });
+
+  function showCurrentPage() {
+    const showingAbout = location.hash === '#about-page';
+    const about = $('about-page');
+    const changed = about.hidden === showingAbout;
+    $('main').hidden = showingAbout;
+    about.hidden = !showingAbout;
+    if (showingAbout && drawer.open) drawer.close();
+    if (changed) {
+      const target = showingAbout ? about : document.getElementById(location.hash.slice(1)) || $('top');
+      if (showingAbout) $('about-page-title').focus({ preventScroll: true });
+      target?.scrollIntoView();
+    }
+  }
+
+  window.addEventListener('hashchange', showCurrentPage);
+  $('open-about').addEventListener('click', () => drawer.close());
+  showCurrentPage();
+}
+
 function bindEvents() {
   $('filters').addEventListener('click', (event) => {
     const button = event.target.closest('button');
@@ -1493,6 +1631,7 @@ function bindEvents() {
   }
 
   document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') renderTimeChanges();
     if (document.visibilityState === 'visible' && Date.now() - state.lastFetchAt > POLL_INTERVAL_MS) {
       if (!state.fetchController) loadEvents();
     }
@@ -1502,6 +1641,7 @@ function bindEvents() {
 function startPolling() {
   setInterval(() => {
     if (document.visibilityState !== 'visible') return;
+    renderTimeChanges();
     if (state.loading && !state.data) return;
     if (state.fetchController || state.manualRefreshing) return;
     if (Date.now() - state.lastFetchAt < POLL_INTERVAL_MS) return;
@@ -1514,6 +1654,7 @@ function startPolling() {
    -------------------------------------------------------------------------- */
 
 async function init() {
+  setupSettings();
   bindEvents();
   setupPwa();
   applyLaunchParams();

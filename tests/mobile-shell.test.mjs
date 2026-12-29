@@ -43,7 +43,7 @@ test('front-end chooses phone-side scrapers inside Capacitor and server API only
 });
 
 test('phone scraper modules are pure browser ES modules with no Node-only imports', async () => {
-  for (const relative of ['public/native/http.js', 'public/native/sources.js', 'public/native/aggregator.js', 'public/native/runtime.js']) {
+  for (const relative of ['public/native/http.js', 'public/native/sources.js', 'public/native/event-time.js', 'public/native/core-aggregator.js', 'public/native/aggregator.js', 'public/native/runtime.js']) {
     const code = await read(relative);
     assert.doesNotMatch(code, /from ['"]node:/, `${relative} must be bundleable into the WebView`);
     assert.doesNotMatch(code, /require\(/, `${relative} must use browser ES modules`);
