@@ -69,3 +69,16 @@ test('generated Android shell declares Internet access, local-only origin and a 
   await exists('mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png');
   await exists('mobile/android/app/src/main/res/drawable-port-xxxhdpi/splash.png');
 });
+
+test('source registry covers every school listed in 大学与信息来源网址.txt', async () => {
+  const { SOURCE_DEFS, SOURCE_URLS } = await import('../public/native/sources.js');
+  const lines = (await read('大学与信息来源网址.txt')).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const names = new Set(SOURCE_DEFS.map((source) => source.name));
+  assert.equal(SOURCE_DEFS.length, lines.length);
+  assert.equal(Object.keys(SOURCE_URLS).length, lines.length);
+  for (const line of lines) {
+    const [name, url] = line.split(/\s+/);
+    assert.ok(url, `missing URL for ${name}`);
+    assert.ok(names.has(name), `missing scraper for ${name}`);
+  }
+});

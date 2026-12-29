@@ -8,3 +8,9 @@
 武汉科技大学 https://wust.91wllm.cn/teachin
 湖北大学 https://hubu.91wllm.cn/teachin
 中南民族大学 https://scuec.91wllm.cn/teachin
+武汉工程大学 https://wit.91wllm.cn/teachin
+武汉纺织大学 https://wtu.91wllm.cn/teachin
+武汉轻工大学 https://whpu.91wllm.cn/teachin
+湖北工业大学 https://hbut.91wllm.cn/teachin
+湖北中医药大学 https://hbtcm.91wllm.cn/teachin
+江汉大学 https://jhun.91wllm.cn/teachin

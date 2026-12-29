@@ -257,8 +257,8 @@ test('version.json reflects the Android build version and /api/update proxies th
   const versionResponse = await fetch(`${base}/version.json`);
   assert.equal(versionResponse.status, 200);
   const version = await versionResponse.json();
-  assert.equal(version.versionCode, 3);
-  assert.equal(version.versionName, '1.2');
+  assert.equal(version.versionCode, 4);
+  assert.equal(version.versionName, '1.3');
 
   const originalFetch = globalThis.fetch;
   const calls = [];

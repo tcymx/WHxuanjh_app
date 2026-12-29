@@ -1,10 +1,10 @@
 # 江城宣讲汇
 
-> 武汉十所高校的宣讲会，一处看全。抓取跑在你自己的手机里，不需要账号，也不需要中心服务器。
+> 武汉十六所高校的宣讲会，一处看全。抓取跑在你自己的手机里，不需要账号，也不需要中心服务器。
 
-![高校](https://img.shields.io/badge/universities-10-2f6f4f) ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84) ![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933)
+![高校](https://img.shields.io/badge/universities-16-2f6f4f) ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84) ![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933)
 
-**江城宣讲汇**（Wuhan Campus Talk Hub）把武汉十所高校官方就业信息网上的宣讲会，聚合成一份统一、清晰、可搜索可筛选的日程：单位、主题、时间、地点、线上入口和官网原文链接都收在一张卡片里。
+**江城宣讲汇**（Wuhan Campus Talk Hub）把武汉十六所高校官方就业信息网上的宣讲会，聚合成一份统一、清晰、可搜索可筛选的日程：单位、主题、时间、地点、线上入口和官网原文链接都收在一张卡片里。
 
 项目以 **手机 APP（Capacitor 9）** 为主要形态：APP 内直接运行抓取引擎，通过原生 HTTP 访问各校官网，数据只缓存在本机。同时保留一套可选的 **Node.js 网页 / PWA 模式**，方便在电脑上或不想安装 APP 时使用。所有场次都来自运行时抓取，仓库里没有预置数据。
 
@@ -14,7 +14,7 @@
 
 秋招那阵子为了找宣讲会，得在一所所高校的就业信息网之间来回翻、手动记时间地点，实在麻烦，于是做了这个聚合平台，把学校的日程收进一个页面。
 
-一个人做下来，能力有限、精力（以及 token）也有限：目前只覆盖武汉十所高校，解析器还会随学校改版而失效。所以特别欢迎：
+一个人做下来，能力有限、精力（以及 token）也有限：目前覆盖武汉十六所高校，解析器还会随学校改版而失效。所以特别欢迎：
 
 - **补充与完善** —— 修解析器、加测试、改进界面与交互，或接入尚未被覆盖的高校；
 - **其他城市的版本** —— fork 出去换成本地的学校名单与来源适配器，做成属于你自己城市的「宣讲汇」。
@@ -46,7 +46,7 @@
 
 ## 特性
 
-- **十校实时聚合** —— 武汉理工、华中科大、华中农大、武大、华中师大、中南财大、中国地大、武科大、湖大、中南民大，一次看完。
+- **十六校实时聚合** —— 武汉理工、华中科大、华中农大、武大、华中师大、中南财大、中国地大、武科大、湖大、中南民大、武汉工程、武汉纺织、武汉轻工、湖北工业、湖北中医、江汉大学，一次看完。
 - **统一字段** —— 单位、主题、起止时间、地点（含线上入口）、学校、形式、类型、官网原文链接。
 - **不写死数据** —— 事件全部来自运行时抓取，页面 HTML/JS 中没有任何预置记录。
 - **本地缓存** —— 快照存在手机本地，10 分钟 TTL；过期后先展示旧快照再后台刷新，断网仍可查看。
@@ -59,7 +59,7 @@
 
 ### 方式一：安装安卓 APK（最快）
 
-1. 下载 [JiangchengXuanjianghui-v1.2-debug.apk](dist/JiangchengXuanjianghui-v1.2-debug.apk)（约 6.0 MB，Android 8.0+，已接入 10 所高校）。
+1. 下载 [JiangchengXuanjianghui-v1.3-debug.apk](dist/JiangchengXuanjianghui-v1.3-debug.apk)（约 6.0 MB，Android 8.0+，已接入 16 所高校）。
 2. 传到手机后用文件管理器打开，按系统提示允许"安装未知来源应用"。
 3. 从桌面 **江城宣讲汇** 图标启动，首次打开保持联网即可。
 
@@ -69,7 +69,7 @@
 <summary>校验安装包</summary>
 
 ```
-SHA-256: 2C5CFED76EC97A973D4F2D478E8DD1A0C37B5C4DF54A82AEA95DC3AF6F05C1C1
+SHA-256: 8C22C73F11D5F5A64803B7DC71A024EA6DF19467CF065372C2A6EF424660185D
 ```
 
 </details>
@@ -83,7 +83,7 @@ npm start
 # 打开 http://localhost:3000
 ```
 
-网页模式没有第三方运行时依赖，服务端代为抓取同样的十所高校，并可直接安装为 PWA。容器部署与反向代理说明见[技术参考](docs/REFERENCE.md#部署)。
+网页模式没有第三方运行时依赖，服务端代为抓取同样的十六所高校，并可直接安装为 PWA。容器部署与反向代理说明见[技术参考](docs/REFERENCE.md#部署)。
 
 ### 方式三：从源码构建 APP
 
@@ -118,7 +118,7 @@ npm run open:ios         # 用 Xcode 打开、签名并安装到 iPhone
 各校官网
    ↑  CapacitorHttp 原生 HTTP（Android HttpURLConnection / iOS URLSession）
 手机 APP 内的抓取引擎
-   十所高校各自的适配器并发抓取、解析
+    十六所高校各自的适配器并发抓取、解析
    ↓
 手机本地缓存（WebView localStorage，10 分钟 TTL）
    ↓
@@ -145,6 +145,12 @@ npm run open:ios         # 用 Xcode 打开、签名并安装到 iPhone
 | 武汉科技大学 | [宣讲会](https://wust.91wllm.cn/teachin) | 91wllm 平台列表 + 详情页补全单位 |
 | 湖北大学 | [宣讲会](https://hubu.91wllm.cn/teachin) | 91wllm 平台列表 + 详情页补全单位 |
 | 中南民族大学 | [宣讲会](https://scuec.91wllm.cn/teachin) | 91wllm 平台列表 + 详情页补全单位 |
+| 武汉工程大学 | [宣讲会](https://wit.91wllm.cn/teachin) | 91wllm 平台列表 + 详情页补全单位 |
+| 武汉纺织大学 | [宣讲会](https://wtu.91wllm.cn/teachin) | 91wllm 平台列表 + 详情页补全单位 |
+| 武汉轻工大学 | [宣讲会](https://whpu.91wllm.cn/teachin) | 91wllm 平台列表 + 详情页补全单位 |
+| 湖北工业大学 | [宣讲会](https://hbut.91wllm.cn/teachin) | 91wllm 平台列表 + 详情页补全单位 |
+| 湖北中医药大学 | [宣讲会](https://hbtcm.91wllm.cn/teachin) | 91wllm 平台列表 + 详情页补全单位 |
+| 江汉大学 | [宣讲会](https://jhun.91wllm.cn/teachin) | 91wllm 平台列表 + 详情页补全单位 |
 | 武汉大学 | [招聘会列表](https://xsjy.whu.edu.cn/frontpage/whu/html/recruitmentFairList.html?) | 页面令牌 + 公开 AJAX 接口 |
 | 中南财经政法大学 | [就业信息网](https://jyzx.zuel.edu.cn/home/career?type=1) | Vue SPA 的三类公开 JSON 接口 |
 

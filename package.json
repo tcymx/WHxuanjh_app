@@ -2,7 +2,7 @@
   "name": "wuhan-campus-talk-hub",
   "version": "2.0.0",
   "private": true,
-  "description": "武汉高校宣讲会聚合 APP：抓取责任在用户手机内，由原生 HTTP 直连四所高校官网，本地缓存与刷新；同时保留可选的服务端网页/PWA 模式。",
+  "description": "武汉高校宣讲会聚合 APP：抓取责任在用户手机内，由原生 HTTP 直连十六所高校官网，本地缓存与刷新；同时保留可选的服务端网页/PWA 模式。",
   "type": "module",
   "engines": {
     "node": ">=20.0.0"

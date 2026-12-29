@@ -1,6 +1,6 @@
 /* 江城宣讲汇 service worker — app-shell cache + offline navigation fallback.
  * Bump VERSION whenever the shell asset list or caching strategy changes. */
-const VERSION = 'v8';
+const VERSION = 'v9';
 const SHELL_CACHE = `whu-talk-shell-${VERSION}`;
 const OFFLINE_DOCUMENT = '/index.html';
 

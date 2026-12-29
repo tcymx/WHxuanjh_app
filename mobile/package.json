@@ -2,7 +2,7 @@
   "name": "wuhan-campus-talk-mobile",
   "version": "2.0.0",
   "private": true,
-  "description": "江城宣讲汇手机 APP：抓取逻辑运行在用户手机内，通过原生 HTTP 直接读取四所高校官网。",
+  "description": "江城宣讲汇手机 APP：抓取逻辑运行在用户手机内，通过原生 HTTP 直接读取十六所高校官网。",
   "type": "module",
   "scripts": {
     "prepare:web": "node scripts/prepare-web.mjs",

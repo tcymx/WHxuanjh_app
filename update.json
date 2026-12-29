@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "packageName": "com.jiangcheng.xuanjianghui",
-  "versionCode": 3,
-  "versionName": "1.2",
+  "versionCode": 4,
+  "versionName": "1.3",
   "minSdkVersion": 26,
-  "apkUrl": "https://raw.githubusercontent.com/tcymx/WHxuanjh_app/main/dist/JiangchengXuanjianghui-v1.2-debug.apk",
-  "sha256": "2C5CFED76EC97A973D4F2D478E8DD1A0C37B5C4DF54A82AEA95DC3AF6F05C1C1",
-  "sizeBytes": 6038930,
-  "publishedAt": "2026-12-29T14:33:11+08:00",
+  "apkUrl": "https://raw.githubusercontent.com/tcymx/WHxuanjh_app/main/dist/JiangchengXuanjianghui-v1.3-debug.apk",
+  "sha256": "8C22C73F11D5F5A64803B7DC71A024EA6DF19467CF065372C2A6EF424660185D",
+  "sizeBytes": 6039110,
+  "publishedAt": "2026-12-29T15:28:10+08:00",
   "force": false,
   "minSupportedVersionCode": 1,
   "notes": [
-    "信息来源移入设置中的「连接状态」，主页面更简洁",
-    "搜索框下新增「只看线下」快捷筛选",
-    "覆盖武汉十所高校，抓取在手机内完成，并保留本地缓存"
+    "新增武汉工程、武汉纺织、武汉轻工、湖北工业、湖北中医、江汉大学六所高校，共覆盖十六校",
+    "沿用 91wllm 适配规则，抓取仍在手机内完成并保留本地缓存",
+    "信息来源在设置「连接状态」中查看，支持「只看线下」快捷筛选"
   ]
 }

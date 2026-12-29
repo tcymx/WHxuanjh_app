@@ -10,7 +10,7 @@ const aggregator = new TalkAggregator({
 });
 let failed = false;
 try {
-  console.log('正在实时抓取四所高校的来源页面…');
+  console.log('正在实时抓取十六所高校的来源页面…');
   const snapshot = await aggregator.forceRefresh();
   console.log('\n汇总：', JSON.stringify(snapshot.stats));
   for (const source of snapshot.sources) {

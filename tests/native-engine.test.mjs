@@ -90,7 +90,7 @@ test('CapacitorHttp adapter calls the native plugin and parses its text response
   assert.equal(isNativeShell(null), false);
 });
 
-test('on-device aggregator runs all ten real scrape adapters against captured responses', async () => {
+test('on-device aggregator runs all sixteen real scrape adapters against captured responses', async () => {
   const [whutOffline, whutOnline, whuPayload, hustFirst, hustLast, hzauList, hzauCompany, hzauEmpty] = await Promise.all([
     fixture('whut-offline.json'), fixture('whut-online.json'), fixture('whu-list.json'),
     fixture('hust-page-1.html'), fixture('hust-page-last.html'), fixture('hzau-list.html'),
@@ -99,6 +99,11 @@ test('on-device aggregator runs all ten real scrape adapters against captured re
   const wllmFixtures = Object.fromEntries(await Promise.all(
     ['ccnu', 'cug', 'wust', 'hubu', 'scuec'].map(async (id) => [id, await fixture(`wllm-${id}-list.html`)]),
   ));
+  for (const [id, sample] of Object.entries({
+    wit: 'ccnu', wtu: 'cug', whpu: 'wust', hbut: 'hubu', hbtcm: 'scuec', jhun: 'ccnu',
+  })) {
+    wllmFixtures[id] = wllmFixtures[sample];
+  }
   const zuelFixtures = {
     preach: await fixture('zuel-preach.json'),
     outer: await fixture('zuel-outer.json'),
@@ -149,8 +154,8 @@ test('on-device aggregator runs all ten real scrape adapters against captured re
   const snapshot = await response.json();
   assert.equal(snapshot.meta.dataLocation, 'device');
   assert.equal(snapshot.meta.degraded, false);
-  assert.equal(snapshot.sources.length, 10);
-  assert.deepEqual(snapshot.sources.map((s) => s.status), Array(10).fill('ok'));
+  assert.equal(snapshot.sources.length, 16);
+  assert.deepEqual(snapshot.sources.map((s) => s.status), Array(16).fill('ok'));
   assert.ok(snapshot.events.length > 100);
 
   const bySchool = (id) => snapshot.events.filter((event) => event.schoolId === id);
@@ -159,6 +164,9 @@ test('on-device aggregator runs all ten real scrape adapters against captured re
   assert.ok(bySchool('hzau').length === 20);
   assert.ok(bySchool('whu').length > 0);
   for (const id of ['ccnu', 'cug', 'wust', 'hubu', 'scuec']) {
+    assert.ok(bySchool(id).length > 0, `${id} should contribute events`);
+  }
+  for (const id of ['wit', 'wtu', 'whpu', 'hbut', 'hbtcm', 'jhun']) {
     assert.ok(bySchool(id).length > 0, `${id} should contribute events`);
   }
   assert.ok(bySchool('zuel').length > 0);

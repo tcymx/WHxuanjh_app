@@ -17,7 +17,7 @@ const HUST_BASE = 'https://job.hust.edu.cn';
 const WHU_BASE = 'https://xsjy.whu.edu.cn';
 const ZUEL_BASE = 'https://jyzx.zuel.edu.cn';
 
-/** Six schools share the same 91wllm career-site engine (compressed or plain list). */
+/** Twelve schools share the same 91wllm career-site engine (compressed or plain list). */
 export const WLLM_SCHOOLS = {
   hzau:  { base: 'https://hzau.91wllm.cn',  name: '华中农业大学',   shortName: '华中农大' },
   ccnu:  { base: 'https://ccnu.91wllm.cn',  name: '华中师范大学',   shortName: '华中师大' },
@@ -25,6 +25,12 @@ export const WLLM_SCHOOLS = {
   wust:  { base: 'https://wust.91wllm.cn',  name: '武汉科技大学',   shortName: '武科大' },
   hubu:  { base: 'https://hubu.91wllm.cn',  name: '湖北大学',       shortName: '湖大' },
   scuec: { base: 'https://scuec.91wllm.cn', name: '中南民族大学',   shortName: '中南民大' },
+  wit:   { base: 'https://wit.91wllm.cn',   name: '武汉工程大学',   shortName: '武汉工程' },
+  wtu:   { base: 'https://wtu.91wllm.cn',   name: '武汉纺织大学',   shortName: '武汉纺织' },
+  whpu:  { base: 'https://whpu.91wllm.cn',  name: '武汉轻工大学',   shortName: '武汉轻工' },
+  hbut:  { base: 'https://hbut.91wllm.cn',  name: '湖北工业大学',   shortName: '湖北工业' },
+  hbtcm: { base: 'https://hbtcm.91wllm.cn', name: '湖北中医药大学', shortName: '湖北中医' },
+  jhun:  { base: 'https://jhun.91wllm.cn',  name: '江汉大学',       shortName: '江汉大学' },
 };
 
 export const SOURCE_URLS = {
@@ -36,6 +42,12 @@ export const SOURCE_URLS = {
   wust: 'https://wust.91wllm.cn/teachin',
   hubu: 'https://hubu.91wllm.cn/teachin',
   scuec: 'https://scuec.91wllm.cn/teachin',
+  wit: 'https://wit.91wllm.cn/teachin',
+  wtu: 'https://wtu.91wllm.cn/teachin',
+  whpu: 'https://whpu.91wllm.cn/teachin',
+  hbut: 'https://hbut.91wllm.cn/teachin',
+  hbtcm: 'https://hbtcm.91wllm.cn/teachin',
+  jhun: 'https://jhun.91wllm.cn/teachin',
   whu: 'https://xsjy.whu.edu.cn/frontpage/whu/html/recruitmentFairList.html',
   zuel: 'https://jyzx.zuel.edu.cn/home/career?type=1',
 };

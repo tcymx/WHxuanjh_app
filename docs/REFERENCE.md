@@ -21,6 +21,12 @@
 | 武汉科技大学 | `https://wust.91wllm.cn/teachin` | 同上 | 最新一页约 20 条 |
 | 湖北大学 | `https://hubu.91wllm.cn/teachin` | 同上 | 最新一页约 20 条 |
 | 中南民族大学 | `https://scuec.91wllm.cn/teachin` | 同上 | 最新一页约 20 条 |
+| 武汉工程大学 | `https://wit.91wllm.cn/teachin` | 同上 | 最新一页约 20 条 |
+| 武汉纺织大学 | `https://wtu.91wllm.cn/teachin` | 同上 | 最新一页约 20 条 |
+| 武汉轻工大学 | `https://whpu.91wllm.cn/teachin` | 同上 | 最新一页约 20 条 |
+| 湖北工业大学 | `https://hbut.91wllm.cn/teachin` | 同上 | 最新一页约 20 条 |
+| 湖北中医药大学 | `https://hbtcm.91wllm.cn/teachin` | 同上 | 最新一页约 20 条 |
+| 江汉大学 | `https://jhun.91wllm.cn/teachin` | 同上 | 最新一页约 20 条 |
 | 武汉大学 | `https://xsjy.whu.edu.cn/frontpage/whu/html/recruitmentFairList.html?` | 先从官网 `getToken` 取得页面令牌，再 POST `f/recruitmentFair/ajax_frontRecruitfair` | 最新 50 条 |
 | 中南财经政法大学 | `https://jyzx.zuel.edu.cn/home/career?type=1` | Vue SPA 的公开 JSON 接口：并行读取 `/api/publicly/preach/list`、`/api/publicly/outer/preach/list`、`/api/publicly/preach/cloud/list`，结果按时间倒序 | 三类各取最新 100 条 |
 
@@ -28,7 +34,7 @@
 
 - **只访问公开页面／公开访客接口**，不登录、不绕过任何认证，不保存访客令牌。
 - 武汉理工使用页面自身公开请求里的学校标识并获取临时访客锁；令牌每次刷新实时获取，不写入磁盘。
-- 六所 `91wllm.cn` 高校共用一套 `fetch91wllm()` 适配器，按各自域名生成列表与详情链接；页面可能带 `.substr(n)` 包装或单/多页嵌套，`decodeHzauPage()` 用视图标记剥离数据；也可能返回纯 HTML 移动列表，`parseHzauList()` 会自动识别；详情页支持桌面版 `title-message` 与移动版 `/company/view/id/...` 两种公司标记；空公司链接使用保守的标题回退，并始终保留原始主题与来源链接。列表偶发 404 时会额外重试一次，详情页失败只影响该公司名补全。
+- 十二所 `91wllm.cn` 高校共用一套 `fetch91wllm()` 适配器，按各自域名生成列表与详情链接；页面可能带 `.substr(n)` 包装或单/多页嵌套，`decodeHzauPage()` 用视图标记剥离数据；也可能返回纯 HTML 移动列表，`parseHzauList()` 会自动识别；详情页支持桌面版 `title-message` 与移动版 `/company/view/id/...` 两种公司标记；空公司链接使用保守的标题回退，并始终保留原始主题与来源链接。列表偶发 404 时会额外重试一次，详情页失败只影响该公司名补全。
 - **中南财大列表只给出开始时间**，因此使用预计结束时间；线上入口地址放在 `placeUrl`，地点显示"线上宣讲（入口见来源详情）"。三类宣讲会分别映射到校内、校外、空中宣讲会详情页链接。
 - **华中科大列表只给出开始时间**，同样使用预计结束时间。
 - 华科列表本身包含招聘会与宣讲会，统一归入"招聘会/宣讲会"；公司一栏使用列表标题（外部 `/zjob/` 活动的列表标题通常是活动名而不是工商全称）。

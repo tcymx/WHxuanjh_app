@@ -1388,7 +1388,7 @@ function applyLaunchParams() {
     Object.assign(state.filters, { status: 'all', day: 'any' });
   }
   const school = params.get('school');
-  if (['whut', 'hust', 'hzau', 'ccnu', 'cug', 'wust', 'hubu', 'scuec', 'whu', 'zuel'].includes(school)) state.filters.school = school;
+  if (['whut', 'hust', 'hzau', 'ccnu', 'cug', 'wust', 'hubu', 'scuec', 'wit', 'wtu', 'whpu', 'hbut', 'hbtcm', 'jhun', 'whu', 'zuel'].includes(school)) state.filters.school = school;
   const query = params.get('q');
   if (query) state.filters.q = query.slice(0, 80);
   const input = $('search-input');
